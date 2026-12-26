@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sabid | Student, AI Creator, Creative Experimenter</title>
+<meta name="description" content="Portfolio of Sabid, a student, AI creator and creative experimenter exploring apps, websites, videos and games.">
+<meta name="theme-color" content="#07040F">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sabid | Student, AI Creator, Creative Experimenter">
+<meta property="og:description" content="Exploring AI, building digital experiences, creating videos and experimenting with technology.">
+<!-- After publishing, add a 1200x630 image and remove this comment:
+<meta property="og:image" content="https://YOUR-SITE-ADDRESS/preview.jpg"> -->
+<!-- Placeholder favicon: replace with your own logo -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%238B10E8'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='white' font-family='sans-serif'%3ES%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>tailwind.config={theme:{extend:{colors:{acc:'rgb(var(--acc) / <alpha-value>)',soft:'rgb(var(--soft) / <alpha-value>)',pale:'rgb(var(--pale) / <alpha-value>)',deep:'rgb(var(--deep) / <alpha-value>)',base:'rgb(var(--base) / <alpha-value>)',panel:'rgb(var(--panel) / <alpha-value>)'}}}}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<style>
+.core,.planet{background:radial-gradient(circle at 35% 30%,rgb(var(--pale)),rgb(var(--acc)) 45%,rgb(var(--deep)))}
+.core{box-shadow:0 0 70px 18px rgb(var(--acc)/.6)}
+.planet{box-shadow:0 0 22px rgb(var(--soft)/.7)}.planet.p1{border:3px double #fff8}.planet.p2{border:3px dashed rgb(var(--pale))}.planet.p3{filter:saturate(1.6) brightness(.85);border:3px dotted #fff8}
+.tag{position:absolute;top:100%;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:12px;opacity:0;transition:opacity .2s;pointer-events:none}
+.planet:hover .tag,.planet:focus-visible .tag{opacity:1}@media (hover:none){.tag{opacity:1}}
+.ph{border-bottom:1px dashed rgb(var(--soft));opacity:.8}
+.node{box-shadow:0 0 18px rgb(var(--acc)/.45);transition:box-shadow .3s,background .3s}
+.node:hover,.node:focus-visible{background:rgb(var(--deep));box-shadow:0 0 28px rgb(var(--soft)/.8)}
+.link{stroke:rgb(var(--soft));stroke-opacity:.45;stroke-width:1.5;stroke-dasharray:6 8;animation:flow 3s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-28}}
+.particle{position:absolute;border-radius:50%;background:rgb(var(--soft));opacity:.45;animation:float 7s ease-in-out infinite alternate}
+@keyframes float{to{transform:translateY(-12px);opacity:.15}}
+.project:target{border-color:rgb(var(--soft));box-shadow:0 0 35px rgb(var(--acc)/.7)}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+html{scroll-behavior:smooth}
+body{font-family:Inter,sans-serif;background:rgb(var(--base));color:#F7F4FF}
+h1,h2,h3,.display{font-family:'Space Grotesk',sans-serif}
+.card{transition:transform .2s ease-out;background:linear-gradient(145deg,#F7F4FF,rgb(var(--soft)));color:rgb(var(--base));box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.orb{background:rgb(var(--acc));border-radius:50%;box-shadow:0 0 90px 20px rgb(var(--acc)/.55);}
+.waves{animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{to{transform:scale(1.08) translateY(-12px)}}
+@media (prefers-reduced-motion:reduce){.waves{animation:none!important}}
+.ring{animation:ring linear infinite}
+@keyframes ring{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.ring{animation:none}}
+:focus-visible{outline:3px solid rgb(var(--soft));outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transform:none!important;transition:none}}
+body{transition:background-color .5s}
+.pop{animation:pop .35s ease}@keyframes pop{from{opacity:0;transform:translateY(12px)}}
+.twin{animation:bob .6s ease;filter:drop-shadow(0 0 18px rgb(var(--acc)/.7))}@keyframes bob{40%{transform:scale(1.06)}}
+.buddy{animation:hover 4s ease-in-out infinite}@keyframes hover{50%{transform:translateY(-6px)}}
+footer{padding-bottom:7rem}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<form name="contact" data-netlify="true" netlify-honeypot="bot" hidden><input name="name"><input name="email"><textarea name="message"></textarea><input name="bot"></form>
+<noscript>Please turn on JavaScript to view Sabid’s portfolio.</noscript>
+<script>
+// ---- EDIT YOUR CONTENT HERE ----
+const me = {
+  name: "Sabid",
+  title: "Student • AI Creator • Creative Experimenter",
+  intro: "I explore AI, build digital experiences, create videos, and experiment with new technologies.",
+  about: "I’m Sabid, a student who likes exploring what AI can help me make. I work on apps and websites, videos, a YouTube channel, creative experiments and small games. What I enjoy most is taking an idea, trying it out and learning from what happens.",
+  roles: ["AI Video Creation", "AI-Powered Apps & Websites", "YouTube Content", "Experimental Games"],
+  aiEndpoint: "/api/ask", // set to "" to switch the AI off
+  mindset: "[Add how you think when you try something new]",
+  email: "", // add your email (also fills the Email icon), e.g. "name@domain.com"
+  socials: [ // paste your full links between the quotes (WhatsApp: https://wa.me/countrycodenumber)
+    { name: "YouTube", icon: "fa-brands fa-youtube", color: "#FF0000", link: "" },
+    { name: "GitHub", icon: "fa-brands fa-github", color: "#181717", link: "" },
+    { name: "WhatsApp", icon: "fa-brands fa-whatsapp", color: "#25D366", link: "" },
+    { name: "Email", icon: "fa-solid fa-envelope", color: "#EA4335", link: "" },
+    { name: "LinkedIn", icon: "fa-brands fa-linkedin-in", color: "#0A66C2", link: "" },
+    { name: "Facebook", icon: "fa-brands fa-facebook-f", color: "#1877F2", link: "" },
+  ],
+  projects: [ // image: "file.jpg", link: "https://..."
+    { title: "Apps & Websites", icon: "💻", text: "Add an app or website and what it does.", name: "[Project title]", tools: "[Tools used]", image: "", video: "", link: "" },
+    { title: "AI Video Projects", icon: "🎬", text: "Add a video you made and what you tried in it.", name: "[Project title]", tools: "[Tools used]", image: "", video: "", link: "" },
+    { title: "Creative AI Experiments", icon: "✨", text: "Add an experiment and what you learned.", name: "[Project title]", tools: "[Tools used]", image: "", video: "", link: "" },
+    { title: "Game Projects", icon: "🎮", text: "Add a game idea or prototype you worked on.", name: "[Project title]", tools: "[Tools used]", image: "", video: "", link: "" },
+  ],
+  exploring: "[Write what you are exploring right now]",
+  experiment: { title: "", image: "", tools: "", tried: "", learned: "", result: "" }, // Experiment of the Month
+  process: [ // image: "file.jpg" shows a screenshot or output
+    { step: "Idea", note: "Add the idea you started with.", image: "" },
+    { step: "Experiment", note: "Add the prompts you tried.", image: "" },
+    { step: "Build", note: "Add in-between results.", image: "" },
+    { step: "Result", note: "Add the final output.", image: "" },
+  ],
+  secret: "You found the hidden lab note: every good experiment starts with “what if?”",
+  tools: [ // keep only the tools you really use
+    ["Claude", "Ideas, writing and code help", "💬"],
+    ["Google AI Studio", "Trying prompts and app ideas", "🧪"],
+    ["Google Flow", "AI video exploration", "🎞️"],
+  ],
+  journey: [ // rewrite these in your own words and add dates if you like
+    ["Getting curious", "Add how you first became interested in AI."],
+    ["Trying tools", "Add what you explored first."],
+    ["Making things", "Add your first video, website or game experiment."],
+    ["Now", "Still a student, still exploring and learning."],
+  ],
+  skills: [
+    ["🎬", "AI Video Creation", "Shaping an idea into scenes, prompts and a finished clip."],
+    ["💻", "AI-Powered App & Web Development", "Describing, building and refining apps and websites with AI."],
+    ["▶️", "YouTube Channel Management", "Planning topics, making videos and looking after a channel."],
+    ["✨", "AI-Powered Creative Projects", "Mixing tools to try fresh creative ideas."],
+    ["🎮", "Experimental Game Development", "Prototyping small and unusual game ideas."],
+    ["🔍", "Game Testing & Exploration", "Playing carefully to spot bugs and rough edges."],
+  ],
+};
+me.socials.forEach(x => { if (x.name === "Email" && !x.link && me.email) x.link = "mailto:" + me.email; });
+const ph = (t) => !/^(\[|Add )/.test(t) ? t : editing ? /* @__PURE__ */ React.createElement("span", { className: "ph", title: "Editable placeholder" }, t) : "Coming soon";
+const editing = location.protocol === "file:" || location.hash === "#edit";
+const filled = (t) => Boolean(t) && !/^(\[|Add )/.test(t);
+const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function Scene() {
+  const ref = React.useRef(null);
+  const icons = React.useRef([]);
+  React.useEffect(() => {
+    const c = ref.current, g = c.getContext("2d");
+    const dots = Array.from({ length: 420 }, (_, i) => {
+      const y = 1 - (i + 0.5) / 210, r = Math.sqrt(1 - y * y), a = i * 2.39996;
+      return [r * Math.cos(a), y, r * Math.sin(a)];
+    });
+    let yaw = 0, pitch = 0.3, last = null, id, spin = 0, moved = 0, taps = 0;
+    const tap = () => {
+      if (++taps % 5 === 0) window.dispatchEvent(new Event("lab-secret"));
+    };
+    const down = (e) => {
+      moved = 0;
+      spin = 0;
+      last = [e.clientX, e.clientY];
+      c.setPointerCapture(e.pointerId);
+    };
+    const move = (e) => {
+      if (!last) return;
+      spin = (e.clientX - last[0]) * 0.01;
+      yaw += spin;
+      moved += Math.abs(e.clientX - last[0]) + Math.abs(e.clientY - last[1]);
+      pitch -= (e.clientY - last[1]) * 0.01;
+      last = [e.clientX, e.clientY];
+    };
+    const up = (e) => {
+      if (last && moved < 6 && e.type === "pointerup") tap();
+      last = null;
+    };
+    c.addEventListener("pointerdown", down);
+    c.addEventListener("pointermove", move);
+    c.addEventListener("pointerup", up);
+    c.addEventListener("pointercancel", up);
+    const paint = () => {
+      if (!last && !motion.matches) {
+        yaw += 5e-3 + spin;
+        spin *= 0.94;
+      }
+      g.clearRect(0, 0, 600, 600);
+      const shade = g.createRadialGradient(225, 210, 30, 300, 300, 290);
+      shade.addColorStop(0, cv("soft", 0.9));
+      shade.addColorStop(0.5, cv("acc"));
+      shade.addColorStop(1, cv("deep"));
+      g.fillStyle = shade;
+      g.beginPath();
+      g.arc(300, 300, 290, 0, 7);
+      g.fill();
+      const project = (x, y, z) => {
+        const X = x * Math.cos(yaw) + z * Math.sin(yaw), Z = z * Math.cos(yaw) - x * Math.sin(yaw);
+        return [300 + X * 285, 300 + (y * Math.cos(pitch) - Z * Math.sin(pitch)) * 285, y * Math.sin(pitch) + Z * Math.cos(pitch)];
+      };
+      g.strokeStyle = cv("pale", 0.45);
+      g.lineWidth = 2;
+      for (let n = 0; n < 11; n++) {
+        g.beginPath();
+        let pen = false;
+        for (let t = 0; t <= 80; t++) {
+          const a = t / 80 * Math.PI * 2;
+          const m = n * Math.PI / 6, lat = (n - 8) * 0.5;
+          const p = n < 6 ? project(Math.sin(a) * Math.cos(m), Math.cos(a), Math.sin(a) * Math.sin(m)) : project(Math.cos(lat) * Math.cos(a), Math.sin(lat), Math.cos(lat) * Math.sin(a));
+          if (p[2] > 0) {
+            pen ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]);
+            pen = true;
+          } else pen = false;
+        }
+        g.stroke();
+      }
+      g.fillStyle = cv("soft");
+      dots.forEach(([x, y, z]) => {
+        const X = x * Math.cos(yaw) + z * Math.sin(yaw), Z = z * Math.cos(yaw) - x * Math.sin(yaw);
+        const Y = y * Math.cos(pitch) - Z * Math.sin(pitch), F = y * Math.sin(pitch) + Z * Math.cos(pitch);
+        if (F > 0) {
+          g.beginPath();
+          g.arc(300 + X * 280, 300 + Y * 280, 1 + F * 3, 0, 7);
+          g.fill();
+        }
+      });
+      icons.current.forEach((el, i) => {
+        const a = i * Math.PI / 3, x = Math.sin(a) * 0.93, y = i % 2 ? 0.36 : -0.36, z = Math.cos(a) * 0.93;
+        const X = x * Math.cos(yaw) + z * Math.sin(yaw), Z = z * Math.cos(yaw) - x * Math.sin(yaw);
+        const Y = y * Math.cos(pitch) - Z * Math.sin(pitch), F = y * Math.sin(pitch) + Z * Math.cos(pitch);
+        el.style.left = 50 + X * 38 + "%";
+        el.style.top = 50 + Y * 38 + "%";
+        el.style.opacity = F > 0 ? 0.5 + F / 2 : 0;
+        el.style.visibility = F > 0 ? "visible" : "hidden";
+        el.style.transform = `translate(-50%, -50%) scale(${0.7 + Math.max(F, 0) * 0.4})`;
+      });
+    };
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let visible = true;
+    const loop = () => {
+      paint();
+      id = requestAnimationFrame(loop);
+    };
+    const sync = () => {
+      cancelAnimationFrame(id);
+      if (visible && !motion.matches) loop();
+      else paint();
+    };
+    const redraw = () => motion.matches && paint();
+    const key = (e) => {
+      if (e.key === "Enter" && !e.repeat) tap();
+      const step = { ArrowLeft: [-0.2, 0], ArrowRight: [0.2, 0], ArrowUp: [0, 0.2], ArrowDown: [0, -0.2] }[e.key];
+      if (!step) return;
+      e.preventDefault();
+      yaw += step[0];
+      pitch += step[1];
+      redraw();
+    };
+    c.addEventListener("pointermove", redraw);
+    c.addEventListener("keydown", key);
+    motion.addEventListener("change", sync);
+    const io = new IntersectionObserver(([x]) => {
+      visible = x.isIntersecting;
+      sync();
+    });
+    io.observe(c);
+    sync();
+    window.addEventListener("theme", redraw);
+    return () => {
+      window.removeEventListener("theme", redraw);
+      cancelAnimationFrame(id);
+      io.disconnect();
+      motion.removeEventListener("change", sync);
+      c.removeEventListener("pointerdown", down);
+      c.removeEventListener("pointermove", move);
+      c.removeEventListener("pointermove", redraw);
+      c.removeEventListener("pointerup", up);
+      c.removeEventListener("pointercancel", up);
+      c.removeEventListener("keydown", key);
+    };
+  }, []);
+  const nodes = [["Apps & Websites", 18, 9], ["AI Video Creation", 82, 9], ["AI Experiments", 18, 91], ["Game Projects", 82, 91]];
+  return /* @__PURE__ */ React.createElement("div", { className: "relative mx-auto max-w-2xl h-[30rem] flex items-center justify-center", role: "group", "aria-label": "The Creative Universe" }, Array.from({ length: 24 }, (_, i) => /* @__PURE__ */ React.createElement("span", { key: i, "aria-hidden": "true", className: "particle", style: { left: i * 41 % 97 + "%", top: i * 67 % 93 + "%", width: 2 + i % 3, height: 2 + i % 3, animationDelay: -i * 0.7 + "s" } })), /* @__PURE__ */ React.createElement("svg", { className: "absolute inset-0 w-full h-full", viewBox: "0 0 100 100", preserveAspectRatio: "none", "aria-hidden": "true" }, nodes.map(([n, x, y]) => /* @__PURE__ */ React.createElement("line", { key: n, className: "link", x1: "50", y1: "50", x2: x, y2: y, vectorEffect: "non-scaling-stroke" }))), /* @__PURE__ */ React.createElement("div", { className: "relative w-56 h-56 md:w-72 md:h-72" }, /* @__PURE__ */ React.createElement("canvas", { ref, width: "600", height: "600", tabIndex: "0", style: { touchAction: "none" }, "aria-label": "Rotating orb. Drag or use arrow keys to turn it.", className: "orb w-full h-full rounded-full cursor-grab active:cursor-grabbing" }), me.socials.map((x, i) => {
+    const Tag = x.link ? "a" : "span";
+    return /* @__PURE__ */ React.createElement(Tag, { key: x.name, ref: (el) => icons.current[i] = el, ...x.link ? { href: x.link, target: "_blank", rel: "noopener noreferrer", "aria-label": x.name } : { role: "img", "aria-label": x.name + " placeholder, no link yet" }, title: x.name, style: { color: x.color }, className: "absolute w-9 h-9 rounded-full bg-white flex items-center justify-center text-lg" }, /* @__PURE__ */ React.createElement("i", { className: x.icon, "aria-hidden": "true" }));
+  })), nodes.map(([n, x, y], i) => /* @__PURE__ */ React.createElement("a", { key: n, onClick: () => window.dispatchEvent(new Event("show-all")), href: "#project-" + i, style: { left: x + "%", top: y + "%" }, className: "node absolute -translate-x-1/2 -translate-y-1/2 w-28 sm:w-40 min-h-[3rem] flex items-center justify-center text-center rounded-full border border-soft/50 bg-panel/90 px-3 py-2 text-xs sm:text-sm font-semibold" }, n)));
+}
+function Waves() {
+  const box = React.useRef(null);
+  React.useEffect(() => {
+    const io = new IntersectionObserver(([x]) => box.current.style.animationPlayState = x.isIntersecting ? "running" : "paused");
+    io.observe(box.current);
+    return () => io.disconnect();
+  }, []);
+  const ribbon = (cx, cy, rx, ry, turn) => Array.from({ length: 26 }, (_, i) => {
+    const k = i * 9;
+    return /* @__PURE__ */ React.createElement("path", { key: cx + "-" + i, d: `M ${cx - rx - k} ${cy} C ${cx - k} ${cy - ry - k * 2}, ${cx + k / 2} ${cy + k}, ${cx + rx + k} ${cy - k} S ${cx + k} ${cy + ry + k}, ${cx - rx - k} ${cy}`, transform: `rotate(${turn + i * 1.5} ${cx} ${cy})` });
+  });
+  return /* @__PURE__ */ React.createElement("svg", { ref: box, className: "waves absolute inset-0 w-full h-full", viewBox: "0 0 1200 700", preserveAspectRatio: "xMidYMid slice", fill: "none", style: { stroke: "rgb(var(--acc))" }, strokeOpacity: ".3", "aria-hidden": "true" }, ribbon(1020, 260, 170, 260, -35), ribbon(120, 300, 130, 230, 60));
+}
+function Socials() {
+  return /* @__PURE__ */ React.createElement("div", { className: "flex flex-wrap justify-center gap-3" }, me.socials.map((x) => x.link ? /* @__PURE__ */ React.createElement("a", { key: x.name, href: x.link, target: "_blank", rel: "noopener noreferrer", "aria-label": x.name, title: x.name, style: { color: x.color }, className: "w-12 h-12 rounded-full bg-white flex items-center justify-center text-xl transition hover:-translate-y-1" }, /* @__PURE__ */ React.createElement("i", { className: x.icon, "aria-hidden": "true" })) : editing && /* @__PURE__ */ React.createElement("span", { key: x.name, className: "rounded-full border border-dashed border-white/40 px-4 py-2 text-sm opacity-60" }, /* @__PURE__ */ React.createElement("i", { className: x.icon + " mr-2", "aria-hidden": "true" }), x.name, ": add link")));
+}
+function Typing() {
+  const [s, set] = React.useState({ w: 0, n: calm ? me.roles[0].length : 0, del: false });
+  React.useEffect(() => {
+    if (calm) return;
+    const word = me.roles[s.w];
+    const id = setTimeout(() => {
+      if (!s.del && s.n === word.length) set({ ...s, del: true });
+      else if (s.del && s.n === 0) set({ w: (s.w + 1) % me.roles.length, n: 0, del: false });
+      else set({ ...s, n: s.n + (s.del ? -1 : 1) });
+    }, !s.del && s.n === word.length ? 1500 : s.del ? 45 : 90);
+    return () => clearTimeout(id);
+  }, [s]);
+  return /* @__PURE__ */ React.createElement("p", { className: "mt-6 text-2xl font-semibold min-h-[2rem]" }, me.roles[s.w].slice(0, s.n), /* @__PURE__ */ React.createElement("span", { className: "text-soft" }, "|"));
+}
+function Glow() {
+  const ref = React.useRef(null);
+  React.useEffect(() => {
+    const move = (e) => {
+      if (e.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      ref.current.style.opacity = 1;
+      ref.current.style.transform = `translate(${e.clientX - 200}px, ${e.clientY - 200}px)`;
+    };
+    window.addEventListener("pointermove", move);
+    return () => window.removeEventListener("pointermove", move);
+  }, []);
+  return /* @__PURE__ */ React.createElement("div", { ref, "aria-hidden": "true", className: "fixed top-0 left-0 w-[400px] h-[400px] rounded-full pointer-events-none z-30 opacity-0 mix-blend-screen", style: { background: "radial-gradient(circle, rgb(var(--acc)/.3), transparent 70%)" } });
+}
+function reply(q) {
+  const t = q.toLowerCase();
+  const has = (re) => re.test(t);
+  if (has(/contact|email|mail|whatsapp|hire|collab|যোগাযোগ|jogajog/)) return "You can reach " + me.name + " through the Contact section below. He is open to learning and collaboration.";
+  if (has(/tool|claude|flow|studio|টুল/)) return "Tools he uses and explores: " + me.tools.map((x) => x[0]).join(", ") + ".";
+  if (has(/project|work|portfolio|কাজ|প্রজেক্ট|kaj/)) return "Project areas: " + me.projects.map((x) => x.title).join(", ") + ". See the Projects section.";
+  if (has(/skill|can|দক্ষতা|paro|pare/)) return "Skills he is building: " + me.skills.map((x) => x[1]).join(", ") + ".";
+  if (has(/journey|learn|student|study|শেখ|পড়/)) return "He is a student who keeps exploring and learning. See the Journey section.";
+  if (has(/who|about|sabid|name|কে|সম্পর্কে|porichoy/)) return me.name + " is a student and AI creator who likes to experiment. SABID LAB is his experiment corner.";
+  if (has(/\b(hi|hello|hey|salam)\b|হাই|হ্যালো|সালাম/)) return "Hello! Ask me about Sabid’s skills, projects, tools or how to contact him.";
+  return "I only know what is on this portfolio. Try asking about skills, projects, tools or contact.";
+}
+let lastSection = "top";
+function Chat({ float, start }) {
+  const [msgs, setMsgs] = React.useState([]), [input, setInput] = React.useState(""), [busy, setBusy] = React.useState(false);
+  const box = React.useRef(null), lock = React.useRef(false);
+  React.useEffect(() => {
+    box.current.scrollTop = box.current.scrollHeight;
+  }, [msgs, busy]);
+  const send = async (q) => {
+    q = q.trim();
+    if (!q || lock.current) return;
+    lock.current = true;
+    setBusy(true);
+    setInput("");
+    const history = msgs.filter((m) => m.ai || m.me);
+    setMsgs((m) => [...m, { me: true, text: q }]);
+    let out;
+    try {
+      if (!me.aiEndpoint) throw new Error("off");
+      const res = await fetch(me.aiEndpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: q, section: lastSection, history }), signal: AbortSignal.timeout(12e3) });
+      const data = await res.json();
+      if (!res.ok || !data.answer) throw new Error(data.error);
+      out = { ai: true, text: data.answer };
+    } catch (e) {
+      out = { text: reply(q), note: "Offline answer (not AI): the AI is unavailable right now." };
+    }
+    setMsgs((m) => [...m, out]);
+    setBusy(false);
+    lock.current = false;
+  };
+  React.useEffect(() => {
+    if (start) send(start.q);
+  }, [start]);
+  return /* @__PURE__ */ React.createElement("div", { className: "rounded-2xl border border-acc bg-panel p-3 text-sm text-left" }, /* @__PURE__ */ React.createElement("div", { ref: box, role: "log", "aria-live": "polite", className: "h-44 overflow-y-auto space-y-2 pr-1" }, /* @__PURE__ */ React.createElement("p", { className: "opacity-75" }, "Ask me about ", me.name, "’s work. Don’t share private information here."), msgs.map((m, i) => /* @__PURE__ */ React.createElement("div", { key: i, className: "w-fit max-w-[85%] break-words whitespace-pre-wrap rounded-2xl px-4 py-2 " + (m.me ? "ml-auto bg-acc" : "bg-white/10") }, m.text, !m.me && /* @__PURE__ */ React.createElement("span", { className: "block text-xs opacity-60 mt-1" }, m.ai ? "AI answer, may be wrong" : m.note))), busy && /* @__PURE__ */ React.createElement("p", { role: "status" }, "Thinking…")), !float && /* @__PURE__ */ React.createElement("div", { className: "flex flex-wrap gap-2 my-2" }, ["Who is Sabid?", "Skills", "Projects", "Contact"].map((q) => /* @__PURE__ */ React.createElement("button", { key: q, disabled: busy, onClick: () => send(q), className: chip }, q))), /* @__PURE__ */ React.createElement("div", { className: "flex gap-2 mt-2" }, /* @__PURE__ */ React.createElement("input", { autoFocus: float, value: input, maxLength: 400, onChange: (e) => setInput(e.target.value), onKeyDown: (e) => e.key === "Enter" && !e.nativeEvent.isComposing && send(input), "aria-label": float ? "Ask the companion" : "Your question", placeholder: "Type a question...", className: "flex-1 min-w-0 rounded-full bg-black/40 border border-white/20 px-4 py-2" }), /* @__PURE__ */ React.createElement("button", { disabled: busy, onClick: () => send(input), className: "rounded-full bg-acc px-4 py-2 font-semibold disabled:opacity-50" }, "Send")));
+}
+const pick = (a) => a[Math.floor(Math.random() * a.length)];
+const IDEAS = {
+  AI: ["Make a one-minute story where the narrator is a forgotten object.", "Turn one childhood memory into three different visual styles.", "Ask an AI for ten bad ideas, then rescue the worst one."],
+  Apps: ["Build an app that helps you finish one tiny task in five minutes.", "Make a mood diary that uses only colors.", "Design a website you can explore without any menu."],
+  Games: ["A game where your shadow moves one second late.", "A puzzle where deleting words changes the room.", "A catching game where the target learns to be shy."],
+  Inventions: ["Sketch an umbrella that records the sound of each rain.", "Invent a desk lamp that shows how long you have focused.", "Design a bag that reminds you what tomorrow needs."],
+  Creativity: ["Make a poster using only circles.", "Invent a new festival and design its ticket.", "Tell a story in four screenshots."]
+};
+function Secret() {
+  const [open, setOpen] = React.useState(false);
+  React.useEffect(() => {
+    const show = () => setOpen(true);
+    let typed = "";
+    const key = (e) => {
+      if (e.key === "Escape") setOpen(false);
+      if (/INPUT|TEXTAREA/.test(e.target.tagName) || e.key.length !== 1) return;
+      typed = (typed + e.key.toLowerCase()).slice(-5);
+      if (typed === "sabid") setOpen(true);
+    };
+    window.addEventListener("lab-secret", show);
+    window.addEventListener("keydown", key);
+    return () => {
+      window.removeEventListener("lab-secret", show);
+      window.removeEventListener("keydown", key);
+    };
+  }, []);
+  return /* @__PURE__ */ React.createElement("div", { role: "status", className: "fixed bottom-4 inset-x-4 z-50 flex justify-center pointer-events-none" }, open && /* @__PURE__ */ React.createElement("div", { className: "pointer-events-auto max-w-md rounded-2xl border border-soft bg-panel p-4 shadow-[0_0_30px_rgb(var(--acc)/.6)]" }, /* @__PURE__ */ React.createElement("p", null, me.secret), /* @__PURE__ */ React.createElement("button", { onClick: () => setOpen(false), className: "mt-2 underline text-sm" }, "Close")));
+}
+function Archive({ card }) {
+  const [detail, setDetail] = React.useState(null);
+  const [filter, setFilter] = React.useState("All");
+  React.useEffect(() => {
+    const all = () => ReactDOM.flushSync(() => setFilter("All"));
+    window.addEventListener("show-all", all);
+    return () => window.removeEventListener("show-all", all);
+  }, []);
+  return /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("div", { className: "flex flex-wrap justify-center gap-2 mb-8" }, ["All", ...me.projects.map((p) => p.title)].map((f) => /* @__PURE__ */ React.createElement("button", { key: f, "aria-pressed": filter === f, onClick: () => setFilter(f), className: "rounded-full border border-soft px-4 py-2 text-sm font-semibold transition-colors " + (filter === f ? "bg-acc" : "") }, f))), /* @__PURE__ */ React.createElement("div", { className: "grid md:grid-cols-2 gap-6" }, me.projects.map((p, i) => /* @__PURE__ */ React.createElement("article", { key: p.title, id: "project-" + i, tabIndex: "-1", hidden: filter !== "All" && filter !== p.title, className: card + " project overflow-hidden scroll-mt-28" }, /* @__PURE__ */ React.createElement("div", { className: "aspect-video bg-gradient-to-br from-deep to-acc flex flex-col items-center justify-center gap-2" }, p.video ? /* @__PURE__ */ React.createElement("video", { src: p.video, poster: p.image || void 0, controls: true, preload: "none", className: "w-full h-full object-cover" }) : p.image ? /* @__PURE__ */ React.createElement("img", { src: p.image, alt: p.title, loading: "lazy", className: "w-full h-full object-cover" }) : /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("span", { className: "text-5xl", "aria-hidden": "true" }, p.icon), /* @__PURE__ */ React.createElement("span", { className: "text-sm" }, "Image placeholder"))), /* @__PURE__ */ React.createElement("div", { className: "p-6" }, /* @__PURE__ */ React.createElement("p", { className: "text-sm font-semibold text-pale" }, p.title), /* @__PURE__ */ React.createElement("h3", { className: "text-2xl font-bold mt-1" }, filled(p.name) || editing ? ph(p.name) : "In progress"), /* @__PURE__ */ React.createElement("p", { className: "mt-2 opacity-75" }, ph(p.text)), /* @__PURE__ */ React.createElement("p", { className: "mt-2 text-sm" }, "Tools: ", ph(p.tools)), /* @__PURE__ */ React.createElement("button", { onClick: () => setDetail(p), className: chip + "mt-4 mr-4" }, "View Details"), p.link && /* @__PURE__ */ React.createElement("a", { href: p.link, target: "_blank", rel: "noopener", className: "inline-block mt-4 underline text-pale" }, "View Project"))))), detail && /* @__PURE__ */ React.createElement(XRay, { p: detail, close: () => setDetail(null) }));
+}
+function Progress() {
+  const ref = React.useRef(null);
+  React.useEffect(() => {
+    const on = () => {
+      const h = document.documentElement;
+      ref.current.style.transform = `scaleX(${h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)})`;
+    };
+    window.addEventListener("scroll", on, { passive: true });
+    on();
+    return () => window.removeEventListener("scroll", on);
+  }, []);
+  return /* @__PURE__ */ React.createElement("div", { ref, "aria-hidden": "true", className: "fixed top-0 inset-x-0 h-1 z-50 origin-left bg-soft" });
+}
+const THEMES = {
+  // acc, soft, pale, deep, base, panel
+  "Midnight Purple": "139 16 232,181 123 255,217 184 255,58 6 114,7 4 15,18 11 31",
+  "Cyber Blue": "0 87 217,56 189 248,186 230 253,8 40 100,3 8 18,8 18 36",
+  "Neon Green": "15 122 62,61 220 132,187 247 208,6 60 34,3 12 8,8 24 16",
+  "Sunset Orange": "194 65 12,251 146 60,254 215 170,100 35 5,15 7 3,30 16 8"
+};
+const T = {};
+const cv = (k, a = 1) => "rgba(" + T[k].split(" ") + "," + a + ")";
+const applyTheme = (name) => {
+  THEMES[name].split(",").forEach((v, i) => {
+    const k = ["acc", "soft", "pale", "deep", "base", "panel"][i];
+    T[k] = v;
+    document.documentElement.style.setProperty("--" + k, v);
+  });
+  window.dispatchEvent(new Event("theme"));
+};
+let savedTheme = "Midnight Purple";
+try {
+  const v = localStorage.getItem("theme");
+  if (THEMES[v]) savedTheme = v;
+} catch (e) {
+}
+applyTheme(savedTheme);
+const chip = "min-h-[44px] rounded-full border border-soft px-4 py-2 text-sm font-semibold hover:bg-acc/60 transition-colors ";
+const panel = "rounded-3xl border border-soft/40 bg-panel p-6 ";
+const go = (id) => {
+  const el = document.getElementById(id);
+  el && el.scrollIntoView();
+};
+function Moods() {
+  const [open, setOpen] = React.useState(false), [cur, setCur] = React.useState(savedTheme);
+  const choose = (n) => {
+    applyTheme(n);
+    setCur(n);
+    try {
+      localStorage.setItem("theme", n);
+    } catch (e) {
+    }
+  };
+  return /* @__PURE__ */ React.createElement("div", { className: "fixed bottom-4 right-4 z-40 flex flex-col items-end gap-2", onKeyDown: (e) => e.key === "Escape" && setOpen(false) }, open && /* @__PURE__ */ React.createElement("div", { className: panel + "!p-3 grid gap-2" }, Object.keys(THEMES).map((n) => /* @__PURE__ */ React.createElement("button", { key: n, "aria-pressed": cur === n, onClick: () => choose(n), className: chip + "flex items-center gap-2 " + (cur === n ? "bg-acc" : "") }, /* @__PURE__ */ React.createElement("span", { className: "w-4 h-4 rounded-full", style: { background: "rgb(" + THEMES[n].split(",")[1] + ")" } }), n)), /* @__PURE__ */ React.createElement("button", { onClick: () => choose("Midnight Purple"), className: "text-sm underline" }, "Reset to default")), /* @__PURE__ */ React.createElement("button", { "aria-expanded": open, "aria-label": "Change mood theme", onClick: () => setOpen(!open), className: "w-12 h-12 rounded-full border border-soft bg-panel text-xl shadow-[0_0_20px_rgb(var(--acc)/.6)]" }, "◐"));
+}
+function Twin() {
+  const facts = {
+    "Who I Am": "I’m " + me.name + ". " + me.title + ".",
+    "What I Create": me.skills.slice(0, 5).map((x) => x[1]).join(", ") + ".",
+    "What I Explore": me.tools.map((x) => x[0]).join(", ") + ", and game testing.",
+    "My Mindset": me.mindset,
+    "Learning Journey": me.journey.map((x) => x[0]).join(" → ")
+  };
+  const [tab, setTab] = React.useState("Who I Am"), [pulse, setPulse] = React.useState(0);
+  return /* @__PURE__ */ React.createElement("section", { id: "twin", className: "max-w-5xl mx-auto px-6 py-20 scroll-mt-24" }, /* @__PURE__ */ React.createElement("h2", { className: "display text-4xl font-bold mb-8 text-center" }, "My digital twin"), /* @__PURE__ */ React.createElement("div", { className: "grid md:grid-cols-2 gap-8 items-center" }, /* @__PURE__ */ React.createElement("button", { onClick: () => {
+    const k = Object.keys(facts);
+    const n = k[(k.indexOf(tab) + 1) % k.length];
+    setTab(n);
+    setPulse(pulse + 1);
+  }, "aria-label": "Digital twin. Press for the next fact.", className: "mx-auto" }, /* @__PURE__ */ React.createElement("svg", { key: pulse, viewBox: "0 0 200 240", className: "twin w-56", "aria-hidden": "true" }, /* @__PURE__ */ React.createElement("g", { style: { stroke: "rgb(var(--soft))", fill: "rgb(var(--deep))" }, strokeWidth: "2" }, /* @__PURE__ */ React.createElement("ellipse", { cx: "100", cy: "220", rx: "80", ry: "12", fill: "none" }), /* @__PURE__ */ React.createElement("path", { d: "M40 205 Q50 140 100 140 Q150 140 160 205 Z" }), /* @__PURE__ */ React.createElement("path", { d: "M100 25 L150 55 L142 110 L100 135 L58 110 L50 55 Z" }), /* @__PURE__ */ React.createElement("path", { d: "M50 55 L100 75 L150 55 M100 75 L100 135", fill: "none", opacity: ".5" })), /* @__PURE__ */ React.createElement("rect", { x: "66", y: "78", width: "68", height: "14", rx: "7", style: { fill: "rgb(var(--pale))" } }), /* @__PURE__ */ React.createElement("circle", { cx: "100", cy: "175", r: "10", style: { fill: "rgb(var(--soft))" } }))), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("div", { className: "flex flex-wrap gap-2" }, Object.keys(facts).map((k) => /* @__PURE__ */ React.createElement("button", { key: k, "aria-pressed": tab === k, onClick: () => {
+    setTab(k);
+    setPulse(pulse + 1);
+  }, className: chip + (tab === k ? "bg-acc" : "") }, k))), /* @__PURE__ */ React.createElement("p", { "aria-live": "polite", className: panel + "mt-4 min-h-[8rem] text-lg" }, ph(facts[tab])))));
+}
+function Surprise() {
+  const deck = React.useRef([]), last = React.useRef(""), [item, setItem] = React.useState(null);
+  const reveal = () => {
+    const all = [
+      ...me.projects.map((p, i) => ["Project area", p.title, "project-" + i]),
+      ...editing || filled(me.experiment.title) ? [["AI experiment", "See the experiment of the month.", "lab"]] : [],
+      ...IDEAS.Creativity.concat(IDEAS.Games).map((t) => ["Creative challenge", t, "universe"]),
+      ["Hidden interaction", "Tap the big orb five times.", "top"],
+      ["Creative journey", "I explore AI video, apps, websites and game experiments.", "journey"],
+      ["Universe discovery", "Turn the creative universe and visit a planet.", "universe"]
+    ];
+    if (!deck.current.length) deck.current = all.map((_, i) => i).sort(() => Math.random() - 0.5);
+    let n = deck.current.pop();
+    if (all[n][1] === last.current && deck.current.length) n = deck.current.pop();
+    last.current = all[n][1];
+    setItem(all[n]);
+  };
+  return /* @__PURE__ */ React.createElement("section", { id: "surprise", className: "max-w-xl mx-auto px-6 py-10 text-center scroll-mt-24" }, /* @__PURE__ */ React.createElement("button", { onClick: reveal, className: "rounded-full bg-acc px-8 py-4 font-bold shadow-[0_0_30px_rgb(var(--acc)/.6)]" }, item ? "Surprise Me Again" : "✨ Surprise Me"), /* @__PURE__ */ React.createElement("div", { "aria-live": "polite" }, item && /* @__PURE__ */ React.createElement("div", { key: item[1], className: "pop mt-5 " + panel }, /* @__PURE__ */ React.createElement("p", { className: "text-pale text-sm font-bold" }, item[0]), /* @__PURE__ */ React.createElement("p", { className: "text-xl my-2" }, item[1]), /* @__PURE__ */ React.createElement("a", { href: "#" + item[2], onClick: () => window.dispatchEvent(new Event("show-all")), className: "underline" }, "Take me there"))));
+}
+function XRay({ p, close }) {
+  const ref = React.useRef(null);
+  React.useEffect(() => {
+    ref.current.showModal();
+  }, []);
+  const x = p.xray || {};
+  const rows = [["Project overview", p.text], ["Original idea", x.idea], ["Problem or inspiration", x.inspiration], ["Tools and technologies", p.tools], ["Challenges faced", x.challenges], ["Final result", x.result]];
+  return /* @__PURE__ */ React.createElement("dialog", { ref, onClose: close, "aria-label": p.title + " details", className: "pop w-[min(42rem,94vw)] max-h-[88vh] rounded-3xl border border-soft bg-panel text-white p-6 backdrop:bg-black/80" }, /* @__PURE__ */ React.createElement("button", { onClick: () => ref.current.close(), className: chip + "float-right" }, "Close"), /* @__PURE__ */ React.createElement("p", { className: "text-pale font-bold" }, p.title), /* @__PURE__ */ React.createElement("h3", { className: "display text-3xl font-bold" }, filled(p.name) || editing ? ph(p.name) : "In progress"), /* @__PURE__ */ React.createElement("div", { className: "aspect-video my-4 rounded-xl bg-deep flex items-center justify-center overflow-hidden" }, p.video ? /* @__PURE__ */ React.createElement("video", { src: p.video, poster: p.image || void 0, controls: true, className: "w-full h-full" }) : p.image ? /* @__PURE__ */ React.createElement("img", { src: p.image, alt: p.name, className: "w-full h-full object-cover" }) : "Screenshot or video preview"), rows.map(([h, v]) => /* @__PURE__ */ React.createElement("div", { key: h, className: "mt-3" }, /* @__PURE__ */ React.createElement("h4", { className: "font-bold text-pale" }, h), /* @__PURE__ */ React.createElement("p", null, ph(v || "[Add this]")))), /* @__PURE__ */ React.createElement("h4", { className: "font-bold text-pale mt-4" }, "Creative process"), /* @__PURE__ */ React.createElement("ol", { className: "border-l-2 border-acc mt-2" }, me.process.map((s, i) => /* @__PURE__ */ React.createElement("li", { key: s.step, className: "pl-4 pb-3" }, /* @__PURE__ */ React.createElement("b", null, s.step), /* @__PURE__ */ React.createElement("p", { className: "opacity-75" }, ph((x.steps || [])[i] || "[Add what happened at this stage]"))))), p.link && /* @__PURE__ */ React.createElement("a", { href: p.link, target: "_blank", rel: "noopener noreferrer", className: "underline" }, "Open live project"));
+}
+function Terminal() {
+  const [open, setOpen] = React.useState(false), [log, setLog] = React.useState(["Type help to see commands."]), [val, setVal] = React.useState("");
+  const past = React.useRef([]), at = React.useRef(0), input = React.useRef(null), end = React.useRef(null);
+  React.useEffect(() => {
+    const key = (e) => {
+      if (e.ctrlKey && e.shiftKey && e.code === "KeyK") {
+        e.preventDefault();
+        setOpen((o) => !o);
+      } else if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", key);
+    return () => window.removeEventListener("keydown", key);
+  }, []);
+  React.useEffect(() => {
+    if (open) input.current.focus();
+  }, [open]);
+  React.useEffect(() => {
+    end.current && end.current.scrollIntoView({ block: "nearest" });
+  }, [log]);
+  const jump = (id) => {
+    setOpen(false);
+    setTimeout(() => go(id), 50);
+    return "Opening " + id + "...";
+  };
+  const run = () => {
+    const c = val.trim().toLowerCase();
+    setVal("");
+    if (!c) return;
+    past.current.push(c);
+    at.current = past.current.length;
+    if (c === "clear") return setLog([]);
+    const cmds = {
+      help: () => "help, about, skills, projects, journey, universe, contact, clear, exit",
+      about: () => me.about,
+      skills: () => me.skills.map((x) => x[1]).join(" | "),
+      projects: () => {
+        window.dispatchEvent(new Event("show-all"));
+        jump("projects");
+        return me.projects.map((p) => p.title).join(" | ");
+      },
+      journey: () => jump("journey"),
+      universe: () => jump("universe"),
+      contact: () => jump("contact"),
+      exit: () => {
+        setOpen(false);
+        return "Bye.";
+      }
+    };
+    const out = Object.hasOwn(cmds, c) ? cmds[c]() : "Unknown command: " + c + ". Type help.";
+    setLog((l) => [...l, "> " + c, out]);
+  };
+  const keys = (e) => {
+    if (e.key === "Enter") run();
+    if (e.key === "ArrowUp" || e.key === "ArrowDown") {
+      e.preventDefault();
+      at.current = Math.max(0, Math.min(past.current.length, at.current + (e.key === "ArrowUp" ? -1 : 1)));
+      setVal(past.current[at.current] || "");
+    }
+  };
+  return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("button", { onClick: () => setOpen(true), "aria-label": "Open secret terminal", className: "block mx-auto mb-6 min-h-[44px] min-w-[44px] font-mono opacity-30 hover:opacity-100" }, ">_"), open && /* @__PURE__ */ React.createElement("div", { role: "dialog", "aria-label": "Secret terminal", className: "pop fixed inset-x-3 bottom-3 md:inset-x-auto md:right-6 md:w-[36rem] z-[55] rounded-2xl border border-soft bg-black p-4 font-mono text-sm" }, /* @__PURE__ */ React.createElement("div", { className: "flex justify-between text-pale" }, /* @__PURE__ */ React.createElement("span", null, "secret@sabid"), /* @__PURE__ */ React.createElement("button", { onClick: () => setOpen(false), "aria-label": "Close terminal" }, "✕")), /* @__PURE__ */ React.createElement("div", { role: "log", className: "h-60 overflow-y-auto my-2 break-words" }, log.map((l, i) => /* @__PURE__ */ React.createElement("p", { key: i, className: l[0] === ">" ? "text-pale" : "text-green-400" }, l)), /* @__PURE__ */ React.createElement("span", { ref: end })), /* @__PURE__ */ React.createElement("label", { className: "flex gap-2 text-green-400" }, ">", /* @__PURE__ */ React.createElement("input", { ref: input, value: val, onChange: (e) => setVal(e.target.value), onKeyDown: keys, "aria-label": "Terminal command", autoComplete: "off", className: "flex-1 min-w-0 bg-transparent outline-none caret-green-400" }))));
+}
+const CURIOUS = [
+  // [what the character asks, question sent to the chat]
+  ["Curious who made this place? 👀", "Who is Sabid?"],
+  ["Want to see what he has been building? 🛠️", "What projects are here?"],
+  ["Guess which AI tools he plays with? ✨", "Which tools does he use?"],
+  ["Wondering what he can do? 🤔", "What skills is he building?"],
+  ["What is he learning these days? 📚", "What is he learning?"],
+  ["Got an idea? Want to reach him? 💌", "How can I contact him?"]
+];
+function Buddy() {
+  const eyes = React.useRef(null), body = React.useRef(null), next = React.useRef(0);
+  const [tip, setTip] = React.useState(null), [open, setOpen] = React.useState(false), [used, setUsed] = React.useState(false);
+  const [start, setStart] = React.useState(null), [muted, setMuted] = React.useState(false), [hidden, setHidden] = React.useState(false);
+  const ask = () => setTip(CURIOUS[next.current++ % CURIOUS.length]);
+  const openChat = (q) => {
+    setUsed(true);
+    setOpen(true);
+    setTip(null);
+    if (q) setStart({ q });
+  };
+  React.useEffect(() => {
+    const look = (e) => {
+      if (!body.current) return;
+      const r = body.current.getBoundingClientRect(), dx = e.clientX - r.x - r.width / 2, dy = e.clientY - r.y - r.height / 2, d = Math.hypot(dx, dy) || 1;
+      eyes.current.style.transform = "translate(" + dx / d * 3 + "px," + dy / d * 3 + "px)";
+    };
+    window.addEventListener("pointermove", look);
+    window.addEventListener("pointerdown", look);
+    const io = new IntersectionObserver((l) => l.forEach((x) => x.isIntersecting && (lastSection = x.target.id)), { rootMargin: "-45% 0px -50% 0px" });
+    document.querySelectorAll("header[id], section[id], footer[id]").forEach((el) => io.observe(el));
+    return () => {
+      window.removeEventListener("pointermove", look);
+      window.removeEventListener("pointerdown", look);
+      io.disconnect();
+    };
+  }, []);
+  React.useEffect(() => {
+    if (open || muted || hidden) return;
+    const id = setTimeout(() => tip ? setTip(null) : ask(), tip ? 9e3 : next.current ? 2e4 : 4e3);
+    return () => clearTimeout(id);
+  }, [tip, open, muted, hidden]);
+  if (hidden) return /* @__PURE__ */ React.createElement("button", { onClick: () => setHidden(false), "aria-label": "Show the glowing character", className: "fixed bottom-4 left-4 z-40 w-11 h-11 rounded-full bg-acc/60" }, "✦");
+  const close = () => {
+    setOpen(false);
+    setTip(null);
+    body.current.focus();
+  };
+  return /* @__PURE__ */ React.createElement("div", { className: "fixed bottom-4 left-4 z-40", onKeyDown: (e) => e.key === "Escape" && close() }, used && /* @__PURE__ */ React.createElement("div", { hidden: !open, className: "pop mb-2 w-[min(20rem,calc(100vw-2rem))]" }, /* @__PURE__ */ React.createElement("div", { className: "flex gap-2 mb-2" }, /* @__PURE__ */ React.createElement("button", { onClick: close, className: chip + "bg-panel" }, "Close chat"), /* @__PURE__ */ React.createElement("button", { onClick: () => setMuted(!muted), "aria-pressed": muted, className: chip + "bg-panel" }, muted ? "Unmute" : "Mute"), /* @__PURE__ */ React.createElement("button", { onClick: () => {
+    setHidden(true);
+    setOpen(false);
+    setUsed(false);
+    setStart(null);
+  }, className: chip + "bg-panel" }, "Hide")), /* @__PURE__ */ React.createElement(Chat, { float: true, start })), !open && tip && /* @__PURE__ */ React.createElement("button", { onClick: () => openChat(tip[1]), className: "pop block mb-2 max-w-[15rem] text-left rounded-2xl rounded-bl-sm border border-soft bg-panel p-3 text-sm shadow-[0_0_20px_rgb(var(--acc)/.4)]" }, tip[0], /* @__PURE__ */ React.createElement("span", { className: "block text-xs text-pale mt-1" }, "Tap to chat →")), /* @__PURE__ */ React.createElement("button", { ref: body, onClick: () => open ? close() : openChat(tip && tip[1]), onPointerEnter: (e) => e.pointerType === "mouse" && !open && !muted && !tip && ask(), "aria-expanded": open, "aria-label": "Glowing character. Open the chat.", className: "buddy w-14 h-14 rounded-full bg-acc shadow-[0_0_24px_rgb(var(--acc))] flex items-center justify-center" }, /* @__PURE__ */ React.createElement("span", { ref: eyes, className: "flex gap-2", "aria-hidden": "true" }, /* @__PURE__ */ React.createElement("i", { className: "w-2 h-3 rounded-full bg-white" }), /* @__PURE__ */ React.createElement("i", { className: "w-2 h-3 rounded-full bg-white" }))));
+}
+const Media = ({ p }) => /* @__PURE__ */ React.createElement("div", { className: "aspect-video rounded-xl bg-deep flex items-center justify-center overflow-hidden text-sm" }, p.video ? /* @__PURE__ */ React.createElement("video", { src: p.video, poster: p.image || void 0, controls: true, preload: "none", className: "w-full h-full" }) : p.image ? /* @__PURE__ */ React.createElement("img", { src: p.image, alt: p.name, loading: "lazy", className: "w-full h-full object-cover" }) : editing ? "Preview placeholder" : "Preview coming soon");
+const PLANETS = [
+  // [project index, label, symbol, size]
+  [1, "AI Video Creation", "🎬", 70],
+  [0, "Apps & Websites", "💻", 62],
+  [2, "AI Experiments", "✨", 56],
+  [3, "Game Projects", "🎮", 66]
+];
+function Universe() {
+  const box = React.useRef(null), dots = React.useRef([]), angle = React.useRef(0.4), drag = React.useRef(null), moved = React.useRef(false), frozen = React.useRef(false);
+  const [sel, setSel] = React.useState(null), [origin, setOrigin] = React.useState("50% 50%"), [detail, setDetail] = React.useState(null);
+  const place = () => dots.current.forEach((el, i) => {
+    const a = angle.current + i * Math.PI / 2, depth = Math.sin(a);
+    el.style.left = 50 + Math.cos(a) * (24 + i * 5) + "%";
+    el.style.top = 50 + depth * (17 + i * 7) + "%";
+    el.style.zIndex = depth > 0 ? 20 : 5;
+    el.style.transform = "translate(-50%,-50%) scale(" + (0.85 + depth * 0.2) + ")";
+  });
+  React.useEffect(() => {
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let id, seen = false;
+    const loop = () => {
+      if (!drag.current && !frozen.current && !box.current.querySelector(".planet:hover, .planet:focus-visible")) {
+        angle.current += 25e-4;
+        place();
+      }
+      id = requestAnimationFrame(loop);
+    };
+    const sync = () => {
+      cancelAnimationFrame(id);
+      place();
+      if (seen && !motion.matches) loop();
+    };
+    const io = new IntersectionObserver(([x]) => {
+      seen = x.isIntersecting;
+      sync();
+    });
+    io.observe(box.current);
+    motion.addEventListener("change", sync);
+    return () => {
+      cancelAnimationFrame(id);
+      io.disconnect();
+      motion.removeEventListener("change", sync);
+    };
+  }, []);
+  const open = (k) => {
+    const el = dots.current[k];
+    setOrigin(el.style.left + " " + el.style.top);
+    frozen.current = true;
+    setSel(k);
+  };
+  const back = () => {
+    const k = sel;
+    frozen.current = false;
+    setSel(null);
+    setTimeout(() => k !== null && dots.current[k].focus({ preventScroll: true }));
+  };
+  const move = (e) => {
+    if (!drag.current) return;
+    const dx = e.clientX - drag.current.x;
+    if (Math.abs(e.clientX - drag.current.start) > 6 && !moved.current) {
+      moved.current = true;
+      box.current.setPointerCapture(e.pointerId);
+    }
+    angle.current += dx * 8e-3;
+    drag.current.x = e.clientX;
+    place();
+  };
+  const p = sel === null ? null : me.projects[PLANETS[sel][0]];
+  return /* @__PURE__ */ React.createElement("section", { id: "universe", className: "max-w-5xl mx-auto px-6 py-20 scroll-mt-24", onKeyDown: (e) => e.key === "Escape" && !detail && back() }, /* @__PURE__ */ React.createElement("h2", { className: "display text-4xl md:text-5xl font-bold text-center" }, "My creative universe"), /* @__PURE__ */ React.createElement("p", { className: "text-center opacity-75 mt-3 mb-6" }, "What I create. Drag to turn it, then choose a planet."), /* @__PURE__ */ React.createElement(
+    "div",
+    {
+      ref: box,
+      className: "relative h-[28rem] md:h-[34rem] rounded-3xl overflow-hidden border border-white/10 select-none cursor-grab",
+      style: { touchAction: "pan-y", background: "radial-gradient(circle at center, rgb(var(--deep)/.7), #000 75%)" },
+      onPointerDown: (e) => {
+        drag.current = { x: e.clientX, start: e.clientX };
+        moved.current = false;
+      },
+      onPointerMove: move,
+      onPointerUp: () => drag.current = null,
+      onPointerCancel: () => drag.current = null,
+      onPointerLeave: () => drag.current = null
+    },
+    /* @__PURE__ */ React.createElement("div", { className: "absolute inset-0 transition-transform duration-700", style: { transformOrigin: origin, transform: sel === null ? "none" : "scale(2.4)" } }, Array.from({ length: 50 }, (_, i) => /* @__PURE__ */ React.createElement("span", { key: i, "aria-hidden": "true", className: "absolute rounded-full bg-pale opacity-50", style: { left: i * 37 % 100 + "%", top: i * 61 % 100 + "%", width: 1 + i % 3, height: 1 + i % 3 } })), /* @__PURE__ */ React.createElement("svg", { className: "absolute inset-0 w-full h-full", viewBox: "0 0 100 100", preserveAspectRatio: "none", "aria-hidden": "true" }, PLANETS.map((_, i) => /* @__PURE__ */ React.createElement("ellipse", { key: i, cx: "50", cy: "50", rx: 24 + i * 5, ry: 17 + i * 7, fill: "none", vectorEffect: "non-scaling-stroke", style: { stroke: "rgb(var(--soft)/.3)" } }))), /* @__PURE__ */ React.createElement("div", { "aria-hidden": "true", className: "core absolute left-1/2 top-1/2 w-28 h-28 -ml-14 -mt-14 rounded-full z-10" }), PLANETS.map(([, label, icon, size], i) => /* @__PURE__ */ React.createElement("button", { key: label, ref: (el) => dots.current[i] = el, "aria-label": "Explore " + label, disabled: sel !== null, onClick: () => !moved.current && open(i), className: "planet p" + i + " absolute rounded-full text-2xl", style: { width: size, height: size } }, /* @__PURE__ */ React.createElement("span", { "aria-hidden": "true" }, icon), /* @__PURE__ */ React.createElement("span", { className: "tag" }, label)))),
+    p && /* @__PURE__ */ React.createElement("div", { className: "pop absolute inset-3 z-30 overflow-y-auto rounded-2xl border border-soft bg-panel/95 p-5 cursor-auto select-text", onPointerDown: (e) => e.stopPropagation() }, /* @__PURE__ */ React.createElement("button", { autoFocus: true, onClick: back, className: chip }, "← Back to Universe"), /* @__PURE__ */ React.createElement("h3", { className: "display text-2xl font-bold my-3" }, PLANETS[sel][1]), /* @__PURE__ */ React.createElement("div", { className: "grid md:grid-cols-2 gap-4" }, [p, ...p.items || []].map((w, i) => /* @__PURE__ */ React.createElement("article", { key: i }, /* @__PURE__ */ React.createElement(Media, { p: w }), /* @__PURE__ */ React.createElement("h4", { className: "font-bold mt-2" }, ph(w.name)), /* @__PURE__ */ React.createElement("p", { className: "opacity-75 text-sm" }, ph(w.text)), /* @__PURE__ */ React.createElement("p", { className: "text-sm" }, "Learned: ", ph((w.xray || {}).learned || "[Add what you learned]")), /* @__PURE__ */ React.createElement("button", { onClick: () => setDetail({ ...p, ...w }), className: "underline mr-4" }, "Details"), w.link && /* @__PURE__ */ React.createElement("a", { className: "underline", href: w.link, target: "_blank", rel: "noopener noreferrer" }, PLANETS[sel][0] === 3 ? "Play demo" : "Open")))))
+  ), /* @__PURE__ */ React.createElement("ul", { className: "flex flex-wrap justify-center gap-2 mt-4", "aria-label": "Universe list" }, PLANETS.map(([, label], i) => /* @__PURE__ */ React.createElement("li", { key: label }, /* @__PURE__ */ React.createElement("button", { onClick: () => open(i), className: chip }, label)))), detail && /* @__PURE__ */ React.createElement(XRay, { p: detail, close: () => setDetail(null) }));
+}
+function WorkWithMe() {
+  const items = [["🎬", "AI videos", "An idea you want to see as a short video."], ["💻", "Apps & websites", "A small tool or site you want to try building with AI."], ["🎮", "Games & testing", "A game idea to prototype, or something to play-test."]];
+  return /* @__PURE__ */ React.createElement("section", { id: "work", className: "max-w-5xl mx-auto px-6 py-20 scroll-mt-24 text-center" }, /* @__PURE__ */ React.createElement("h2", { className: "display text-4xl md:text-5xl font-bold" }, "Let’s make something together"), /* @__PURE__ */ React.createElement("p", { className: "mt-3 opacity-75" }, "I’m a student who is open to learning and collaboration."), /* @__PURE__ */ React.createElement("div", { className: "grid md:grid-cols-3 gap-4 mt-8" }, items.map(([i, h, t]) => /* @__PURE__ */ React.createElement("div", { key: h, className: "rounded-2xl border border-white/10 bg-white/5 p-6 transition hover:-translate-y-1 hover:border-soft" }, /* @__PURE__ */ React.createElement("span", { className: "text-3xl", "aria-hidden": "true" }, i), /* @__PURE__ */ React.createElement("h3", { className: "text-xl font-bold mt-2" }, h), /* @__PURE__ */ React.createElement("p", { className: "mt-2 opacity-75" }, t)))), /* @__PURE__ */ React.createElement("a", { href: "#contact", className: "inline-block mt-8 rounded-full bg-acc px-8 py-4 font-bold shadow-[0_0_30px_rgb(var(--acc)/.6)]" }, "Start a conversation"));
+}
+function ContactForm() {
+  const [state, setState] = React.useState("idle");
+  const send = async (e) => {
+    e.preventDefault();
+    const form = e.currentTarget;
+    setState("busy");
+    try {
+      const res = await fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(new FormData(form)).toString() });
+      if (!res.ok) throw new Error();
+      form.reset();
+      setState("sent");
+    } catch (err) {
+      setState("error");
+    }
+  };
+  const field = "w-full rounded-xl bg-black/40 border border-white/20 px-4 py-3";
+  return /* @__PURE__ */ React.createElement("form", { name: "contact", onSubmit: send, className: "mt-6 max-w-md mx-auto grid gap-3 text-left" }, /* @__PURE__ */ React.createElement("input", { type: "hidden", name: "form-name", value: "contact" }), /* @__PURE__ */ React.createElement("input", { name: "name", required: true, maxLength: "80", autoComplete: "name", "aria-label": "Your name", placeholder: "Your name", className: field }), /* @__PURE__ */ React.createElement("input", { name: "email", type: "email", required: true, maxLength: "120", autoComplete: "email", "aria-label": "Your email", placeholder: "Your email", className: field }), /* @__PURE__ */ React.createElement("textarea", { name: "message", required: true, maxLength: "1500", rows: "4", "aria-label": "Your message", placeholder: "Your message", className: field }), /* @__PURE__ */ React.createElement("button", { disabled: state === "busy", className: "rounded-full bg-acc px-6 py-3 font-bold disabled:opacity-50" }, state === "busy" ? "Sending…" : "Send message"), /* @__PURE__ */ React.createElement("p", { role: "status", className: "text-center text-sm" }, state === "sent" ? "Thank you! Your message was sent." : state === "error" ? "Message not sent. Please use one of the links above." : ""));
+}
+function App() {
+  React.useEffect(() => {
+    const io = new IntersectionObserver((list) => list.forEach((x) => x.isIntersecting && x.target.classList.add("in")), { threshold: 0 });
+    document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+  const wrap = "max-w-5xl mx-auto px-6";
+  const sec = wrap + " py-20 reveal scroll-mt-24";
+  const h2 = "display text-4xl md:text-5xl font-bold mb-10 text-center";
+  const card = "rounded-2xl border border-white/10 bg-white/5 transition duration-300 hover:-translate-y-1 hover:border-soft hover:shadow-[0_0_30px_rgb(var(--acc)/.45)]";
+  return /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("a", { href: "#main", className: "sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:bg-white focus:text-black focus:px-4 focus:py-2 focus:rounded" }, "Skip to content"), /* @__PURE__ */ React.createElement(Glow, null), /* @__PURE__ */ React.createElement(Moods, null), /* @__PURE__ */ React.createElement(Buddy, null), /* @__PURE__ */ React.createElement(Progress, null), /* @__PURE__ */ React.createElement(Secret, null), /* @__PURE__ */ React.createElement("nav", { "aria-label": "Main", className: "sticky top-3 z-40 max-w-5xl mx-3 lg:mx-auto flex flex-wrap items-center justify-center sm:justify-between gap-2 px-5 py-3 rounded-3xl border border-white/15 bg-base/70 backdrop-blur-md" }, /* @__PURE__ */ React.createElement("a", { href: "#top", className: "display text-xl font-bold tracking-wide" }, me.name), /* @__PURE__ */ React.createElement("div", { className: "flex max-w-full overflow-x-auto md:flex-wrap md:justify-center whitespace-nowrap gap-4 text-sm" }, ["About", "Skills", "Projects", "Universe", "Journey", "Contact"].map((x) => /* @__PURE__ */ React.createElement("a", { key: x, href: "#" + x.toLowerCase(), className: "py-2 hover:text-soft transition-colors" }, x)))), /* @__PURE__ */ React.createElement("main", { id: "main" }, /* @__PURE__ */ React.createElement("div", { className: "relative overflow-hidden" }, /* @__PURE__ */ React.createElement(Waves, null), /* @__PURE__ */ React.createElement("header", { id: "top", className: wrap + " relative text-center py-12 md:py-16" }, /* @__PURE__ */ React.createElement("h1", { className: "text-5xl md:text-8xl font-bold tracking-tight" }, "Hi, I’m ", /* @__PURE__ */ React.createElement("span", { className: "text-soft" }, me.name, ".")), /* @__PURE__ */ React.createElement("p", { className: "display text-lg md:text-2xl mt-4 text-pale" }, me.title), (editing || filled(me.exploring)) && /* @__PURE__ */ React.createElement("p", { className: "inline-flex items-center gap-2 mt-5 rounded-full border border-white/15 bg-white/5 backdrop-blur px-4 py-2 text-sm" }, /* @__PURE__ */ React.createElement("span", { className: "shrink-0 w-2 h-2 rounded-full bg-soft shadow-[0_0_10px_3px_rgb(var(--acc))]", "aria-hidden": "true" }), /* @__PURE__ */ React.createElement("span", null, /* @__PURE__ */ React.createElement("b", null, "Currently Exploring:"), " ", ph(me.exploring))), /* @__PURE__ */ React.createElement("div", { className: "my-6" }, /* @__PURE__ */ React.createElement(Scene, null)), /* @__PURE__ */ React.createElement(Typing, null), /* @__PURE__ */ React.createElement("p", { className: "mt-3 max-w-xl mx-auto opacity-80" }, me.intro), /* @__PURE__ */ React.createElement("div", { className: "flex flex-wrap justify-center gap-4 mt-8" }, /* @__PURE__ */ React.createElement("a", { href: "#projects", className: "rounded-full bg-acc px-7 py-3 font-semibold transition hover:-translate-y-1 hover:shadow-[0_0_25px_rgb(var(--acc))]" }, "See my projects"), /* @__PURE__ */ React.createElement("a", { href: "#contact", className: "rounded-full border border-soft px-7 py-3 font-semibold transition hover:-translate-y-1" }, "Get in touch")))), /* @__PURE__ */ React.createElement("p", { className: "display reveal max-w-4xl mx-auto px-6 py-16 text-center text-2xl md:text-4xl leading-snug" }, "I’m not just someone who uses AI. I explore ideas, experiment with technology, and ", /* @__PURE__ */ React.createElement("span", { className: "text-soft" }, "turn imagination into creations.")), /* @__PURE__ */ React.createElement("section", { id: "about", className: sec + " text-center" }, /* @__PURE__ */ React.createElement("h2", { className: h2 }, "A bit about me"), /* @__PURE__ */ React.createElement("p", { className: "text-xl md:text-2xl leading-relaxed max-w-3xl mx-auto" }, me.about)), /* @__PURE__ */ React.createElement("section", { id: "skills", className: sec }, /* @__PURE__ */ React.createElement("h2", { className: h2 }, "Skills I’m building"), /* @__PURE__ */ React.createElement("div", { className: "grid sm:grid-cols-2 lg:grid-cols-3 gap-4" }, me.skills.map(([icon, n, t], i) => /* @__PURE__ */ React.createElement("div", { key: n, className: card + " p-6 " + (i === 6 ? "sm:col-span-2 lg:col-span-3" : "") }, /* @__PURE__ */ React.createElement("span", { className: "inline-flex w-12 h-12 items-center justify-center rounded-xl bg-acc/30 text-2xl", "aria-hidden": "true" }, icon), /* @__PURE__ */ React.createElement("h3", { className: "text-xl font-bold mt-3" }, n), /* @__PURE__ */ React.createElement("p", { className: "mt-2 opacity-75" }, t))))), /* @__PURE__ */ React.createElement("section", { id: "projects", className: sec }, /* @__PURE__ */ React.createElement("h2", { className: h2 }, "Featured projects"), /* @__PURE__ */ React.createElement(Archive, { card })), /* @__PURE__ */ React.createElement(Universe, null), /* @__PURE__ */ React.createElement("section", { id: "journey", className: sec }, /* @__PURE__ */ React.createElement("h2", { className: h2 }, "My learning journey"), /* @__PURE__ */ React.createElement("ol", { className: "max-w-2xl mx-auto border-l-2 border-acc" }, me.journey.map(([n, t]) => /* @__PURE__ */ React.createElement("li", { key: n, className: "relative pl-8 pb-10 last:pb-0" }, /* @__PURE__ */ React.createElement("span", { className: "absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-soft shadow-[0_0_12px_rgb(var(--acc))]", "aria-hidden": "true" }), /* @__PURE__ */ React.createElement("h3", { className: "text-xl font-bold" }, n), /* @__PURE__ */ React.createElement("p", { className: "mt-1 opacity-75" }, ph(t)))))), /* @__PURE__ */ React.createElement("section", { id: "tools", className: sec }, /* @__PURE__ */ React.createElement("h2", { className: h2 }, "Tools I use & explore"), /* @__PURE__ */ React.createElement("div", { className: "grid sm:grid-cols-3 gap-4 text-center" }, me.tools.map(([n, t, ic]) => /* @__PURE__ */ React.createElement("div", { key: n, className: card + " p-6" }, /* @__PURE__ */ React.createElement("span", { className: "text-3xl block mb-2", "aria-hidden": "true" }, ic), /* @__PURE__ */ React.createElement("h3", { className: "text-xl font-bold" }, n), /* @__PURE__ */ React.createElement("p", { className: "mt-2 opacity-75" }, t))))), /* @__PURE__ */ React.createElement(Twin, null), /* @__PURE__ */ React.createElement(Surprise, null), (editing || filled(me.experiment.title)) && /* @__PURE__ */ React.createElement("section", { id: "lab", className: "max-w-3xl mx-auto px-6 py-14 reveal scroll-mt-24" }, /* @__PURE__ */ React.createElement("h2", { className: "display text-3xl font-bold text-center" }, "SABID LAB"), /* @__PURE__ */ React.createElement("p", { className: "text-center mt-2 mb-6 opacity-75" }, "My small corner for experiments. Explore. Experiment. Create."), (editing || filled(me.experiment.title)) && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("h3", { className: "display text-xl font-bold mb-3 text-center" }, "Experiment of the month"), /* @__PURE__ */ React.createElement("article", { className: "grid md:grid-cols-2 gap-6 rounded-3xl border border-acc bg-panel p-6" }, /* @__PURE__ */ React.createElement("div", { className: "aspect-video rounded-2xl bg-gradient-to-br from-deep to-acc flex items-center justify-center overflow-hidden" }, me.experiment.image ? /* @__PURE__ */ React.createElement("img", { src: me.experiment.image, alt: "Experiment preview", loading: "lazy", className: "w-full h-full object-cover" }) : "Preview image"), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("h3", { className: "text-2xl font-bold" }, ph(me.experiment.title || "[Experiment title]")), /* @__PURE__ */ React.createElement("dl", { className: "mt-3" }, [["Tools used", "tools"], ["What I tried", "tried"], ["What I learned", "learned"], ["Final result", "result"]].map(([l, k]) => /* @__PURE__ */ React.createElement("div", { key: k, className: "mt-2" }, /* @__PURE__ */ React.createElement("dt", { className: "text-sm font-semibold text-pale" }, l), /* @__PURE__ */ React.createElement("dd", { className: "opacity-75" }, ph(me.experiment[k] || "[Add when ready]"))))))))), /* @__PURE__ */ React.createElement(WorkWithMe, null)), /* @__PURE__ */ React.createElement(Terminal, null), /* @__PURE__ */ React.createElement("footer", { id: "contact", className: sec }, /* @__PURE__ */ React.createElement("h2", { className: h2 }, "Contact"), /* @__PURE__ */ React.createElement("div", { className: "rounded-2xl border border-acc bg-panel p-6 md:p-10 text-center shadow-[0_0_45px_rgb(var(--acc)/.45)]" }, /* @__PURE__ */ React.createElement("span", { className: "inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2 text-sm" }, /* @__PURE__ */ React.createElement("span", { className: "w-2 h-2 rounded-full bg-green-400" }), "Open to Learning & Collaboration"), /* @__PURE__ */ React.createElement("p", { className: "my-6 text-xl" }, "Have an idea or want to learn something together? Say hello."), /* @__PURE__ */ React.createElement("div", { className: "flex justify-center" }, /* @__PURE__ */ React.createElement(Socials, null)), (me.email || editing) && /* @__PURE__ */ React.createElement("p", { className: "mt-6 break-all" }, me.email ? /* @__PURE__ */ React.createElement("a", { className: "underline", href: "mailto:" + me.email }, me.email) : /* @__PURE__ */ React.createElement("span", { className: "opacity-60" }, "[Add your email]")), /* @__PURE__ */ React.createElement(ContactForm, null), /* @__PURE__ */ React.createElement("p", { className: "mt-6 text-sm opacity-60" }, /* @__PURE__ */ React.createElement("a", { href: "#top", className: "underline" }, "Back to top ↑"), " · © ", (/* @__PURE__ */ new Date()).getFullYear(), " ", me.name))));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(/* @__PURE__ */ React.createElement(App, null));
+</script>
+</body>
+</html>
