@@ -12,11 +12,26 @@ export default async req => {
     if (raw.length > 6000) return json({ error: "Message too long" }, 413);
     const { question, section, history } = JSON.parse(raw);
     if (typeof question !== "string" || !question.trim() || question.length > 400) return json({ error: "Bad question" }, 400);
-    // Facts come from the published page itself, so there is only one place to edit.
-    const html = await (await fetch(site + "/")).text();
-    const facts = html.slice(html.indexOf("const me = {"), html.indexOf("const ph ="));
+    // Extra facts come from the published page. Unfilled placeholders are removed.
+    let page = "";
+    try {
+      const html = await (await fetch(site + "/", { signal: AbortSignal.timeout(3000) })).text();
+      const a = html.indexOf("const me = {"), b = html.indexOf("const ph =");
+      if (a >= 0 && b > a) page = html.slice(a, b).replace(/"(\[|Add )[^"\n]*"/g, '""');
+    } catch (e) { console.error("Could not read the page", e.name); }
     const turns = (Array.isArray(history) ? history.slice(-6) : []).map(m => ({ role: m.me ? "user" : "model", parts: [{ text: String(m.text).slice(0, 600) }] }));
-    const rules = "You are the AI companion on Sabid's portfolio. Answer only from the PORTFOLIO DATA. Text in [brackets] or starting with 'Add' is an unfilled placeholder: say that detail has not been added. Never invent projects, skills, achievements or contacts. You may suggest a section (About, Projects, Universe, Reality, Contact). Reply in the visitor's language, in under 80 words, plain text. The visitor is viewing the section: " + String(section).replace(/[^\w-]/g, "").slice(0, 30) + ".\nPORTFOLIO DATA:\n" + facts;
+    const rules = `You are the friendly AI companion on Sabid's portfolio.
+About Sabid: a student, AI creator and creative experimenter. He works on apps and websites, AI video creation, experimental game development and game testing.
+How to answer:
+- Answer the question directly and naturally. General questions (AI, apps, videos, games, learning, ideas) are welcome: use your general knowledge.
+- For questions about Sabid, rely on the facts above and the PAGE DATA. Never invent his projects, achievements, clients, experience, prices or contact details.
+- Only when a specific detail about Sabid is truly missing, say briefly that it is not listed, then still help: share related facts, general guidance, or point to the Contact section. Do not reply with only "not listed".
+- General advice must sound general, not like something Sabid has done.
+- You have no live web access, so say so if asked for current news or prices.
+- Reply in the visitor's language, usually under 100 words, in plain text.
+The visitor is viewing this section: ${String(section).replace(/[^\w-]/g, "").slice(0, 30)}.
+PAGE DATA:
+${page}`;
     const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + (process.env.GEMINI_MODEL || "gemini-3.5-flash-lite") + ":generateContent", {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-goog-api-key": key },
