@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sabid | AI Creator & Digital Innovator</title>
+<meta name="description" content="Sabid is an AI Creator & Digital Innovator who turns creative ideas into reality using AI: websites, apps, videos and digital product ideas.">
+<meta name="theme-color" content="#07040F">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sabid | AI Creator & Digital Innovator">
+<meta property="og:description" content="I turn creative ideas into reality using AI.">
+<!-- After publishing, add a 1200x630 image and remove this comment:
+<meta property="og:image" content="https://YOUR-SITE-ADDRESS/preview.jpg"> -->
+<!-- Placeholder favicon: replace with your own logo -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%238B10E8'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='white' font-family='sans-serif'%3ES%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>tailwind.config={theme:{extend:{colors:{acc:'rgb(var(--acc) / <alpha-value>)',soft:'rgb(var(--soft) / <alpha-value>)',pale:'rgb(var(--pale) / <alpha-value>)',deep:'rgb(var(--deep) / <alpha-value>)',base:'rgb(var(--base) / <alpha-value>)',panel:'rgb(var(--panel) / <alpha-value>)'}}}}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<style>
+.buddy{border-radius:50% 50% 46% 46%;background:radial-gradient(circle at 35% 25%,#d9b8ff,#a23cf5 45%,#7a0fd0);box-shadow:0 0 22px rgb(var(--acc)),inset 0 -6px 10px rgb(0 0 0/.2)}
+.buddy:hover{animation-duration:1s}
+.eye{width:8px;height:11px;border-radius:50%;background:radial-gradient(circle at 65% 30%,#fff 0 1.8px,#1b0636 2.3px);box-shadow:0 0 0 1.5px #fff;animation:blink 4s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.cheek{position:absolute;top:56%;width:7px;height:4px;border-radius:50%;background:#ff8fc7;opacity:.85}
+.smile{position:absolute;top:62%;left:50%;width:10px;height:5px;margin-left:-5px;border-bottom:2px solid #fff;border-radius:0 0 14px 14px}
+.antenna{position:absolute;bottom:100%;left:50%;width:2px;height:7px;background:#d9b8ff}
+.antenna::after{content:"";position:absolute;top:-6px;left:-3px;width:8px;height:8px;border-radius:50%;background:#ff8fc7;box-shadow:0 0 8px #ff8fc7}
+h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
+.ph{border-bottom:1px dashed rgb(var(--soft));opacity:.8}
+.node{box-shadow:0 0 18px rgb(var(--acc)/.45);transition:box-shadow .3s,background .3s}
+.node:hover,.node:focus-visible{background:rgb(var(--deep));box-shadow:0 0 28px rgb(var(--soft)/.8)}
+.link{stroke:rgb(var(--soft));stroke-opacity:.45;stroke-width:1.5;stroke-dasharray:6 8;animation:flow 3s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-28}}
+.particle{position:absolute;border-radius:50%;background:rgb(var(--soft));opacity:.45;animation:float 7s ease-in-out infinite alternate}
+@keyframes float{to{transform:translateY(-12px);opacity:.15}}
+.project:target{border-color:rgb(var(--soft));box-shadow:0 0 35px rgb(var(--acc)/.7)}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+html{scroll-behavior:smooth}
+body{font-family:Inter,sans-serif;background:rgb(var(--base));color:#F7F4FF}
+h1,h2,h3,.display{font-family:'Space Grotesk',sans-serif}
+.card{transition:transform .2s ease-out;background:linear-gradient(145deg,#F7F4FF,rgb(var(--soft)));color:rgb(var(--base));box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.orb{background:rgb(var(--acc));border-radius:50%;box-shadow:0 0 90px 20px rgb(var(--acc)/.55);}
+.waves{animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{to{transform:scale(1.08) translateY(-12px)}}
+@media (prefers-reduced-motion:reduce){.waves{animation:none!important}}
+.ring{animation:ring linear infinite}
+@keyframes ring{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.ring{animation:none}}
+:focus-visible{outline:3px solid rgb(var(--soft));outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transform:none!important;transition:none}}
+body{transition:background-color .5s}
+.pop{animation:pop .35s ease}@keyframes pop{from{opacity:0;transform:translateY(12px)}}
+.buddy{animation:hover 4s ease-in-out infinite}@keyframes hover{50%{transform:translateY(-6px)}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<noscript>Please turn on JavaScript to view Sabid’s portfolio.</noscript>
+<script>
+// ---- EDIT YOUR CONTENT HERE ----
+const me = {
+  name: "Sabid",
+  title: "AI Creator & Digital Innovator",
+  headline: "AI Creator & Digital Innovator",
+  tagline: "I turn creative ideas into reality using AI.",
+  identity: "AI • Technology • Creativity • Product Building • Innovation",
+  intro: "I build websites and apps, create AI-powered videos and experiment with emerging technology to explore new digital solutions.",
+  about: "I am an AI Creator and Digital Innovator who loves exploring artificial intelligence and turning creative ideas into real digital products. I build websites, develop apps, create AI-powered videos, experiment with emerging AI technologies, and explore innovative digital solutions. I am also interested in business strategy, product ideas, game analysis, and discovering new ways to use technology creatively.",
+  roles: ["AI Product Development", "Website Development with AI", "AI Video Creation", "Digital Innovation"],
+  aiEndpoint: "/api/ask", // set to "" to switch the AI off
+  email: "misabidsb@gmail.com", // add your email (also fills the Email icon), e.g. "name@domain.com"
+  socials: [ // paste your full links between the quotes (WhatsApp: https://wa.me/countrycodenumber)
+    { name: "YouTube", icon: "fa-brands fa-youtube", color: "#FF0000", link: "https://youtube.com/@silentstrength-h2b" },
+    { name: "GitHub", icon: "fa-brands fa-github", color: "#181717", link: "https://github.com/misabidsb-collab" },
+    { name: "WhatsApp", icon: "fa-brands fa-whatsapp", color: "#25D366", link: "https://wa.me/8801601477378" },
+    { name: "Email", icon: "fa-solid fa-envelope", color: "#EA4335", link: "" },
+    { name: "LinkedIn", icon: "fa-brands fa-linkedin-in", color: "#0A66C2", link: "" },
+    { name: "Facebook", icon: "fa-brands fa-facebook-f", color: "#1877F2", link: "" },
+  ],
+  projects: [ // add one line per real project, for example:
+    // { name: "Project name", type: "AI Video Creation", text: "What it is.", tools: "Tools you used", image: "shot.jpg", video: "", link: "https://..." },
+  ],
+  exploring: "",
+  experiment: { title: "", image: "", tools: "", tried: "", learned: "", result: "" }, // Experiment of the Month
+  process: [ // step names used in project details
+    { step: "Idea" }, { step: "Experiment" }, { step: "Build" }, { step: "Result" },
+  ],
+  secret: "You found a hidden note: the best experiments start with “what if?”",
+  tools: [
+    ["ChatGPT", "", "🤖"], ["Claude", "", "💬"], ["Gemini", "", "✨"], ["Google AI Studio", "", "🧪"], ["Google Flow", "", "🎞️"], ["CapCut", "", "✂️"],
+  ],
+  journey: [
+    ["Understand", "I start with the problem or idea and decide what a good result looks like."],
+    ["Prototype", "I test prompts, tools and approaches to find a working direction fast."],
+    ["Test", "I try it like a visitor or player would, and note what breaks or feels off."],
+    ["Refine", "I improve the details until the result is clear and ready to share."],
+  ],
+  // [icon, name, what I do, abilities, tools, practical value]. First 5 = hands-on, next 3 = business, last = games.
+  skills: [
+    ["🧩", "AI-Assisted Product Development", "Turning creative ideas into functional digital products using AI.", ["Original product ideas", "App & website planning", "Features & user experience", "Detailed prompts", "Self-testing", "Iterative fixes"], "ChatGPT, Claude, Gemini, Google AI Studio", "An idea gets planned, built, tested and improved in one loop."],
+    ["📱", "AI-Powered App Creation", "I plan app concepts, generate components with AI and refine them through testing.", ["Concept & features", "Customisable experiences", "AI integration ideas", "Functionality testing"], "Google AI Studio, Claude, ChatGPT", "A rough app idea becomes something you can try and improve."],
+    ["🌐", "AI-Assisted Website Development", "From concept and structure to a website built and polished with AI.", ["Structure & sections", "User experience", "Builder prompts", "Design review", "Iteration"], "Claude, Google AI Studio", "Websites shaped by clear instructions and careful review."],
+    ["🎬", "AI Video Creation", "I make motivational videos and Shorts, from idea and scenes to the final edit.", ["Video concepts", "Story & scene planning", "Video prompts", "Editing", "YouTube Shorts"], "Google Flow, CapCut", "Ideas become short videos made for a real channel."],
+    ["⚙️", "AI Tools Exploration & Experimentation", "I try AI platforms hands-on and combine them in creative workflows.", ["Exploring platforms", "Practical comparison", "Finding use cases", "Multi-tool workflows"], "ChatGPT, Claude, Gemini, Google AI Studio, Google Flow, CapCut", "Helps pick a suitable tool for each part of a job."],
+    ["💡", "Business Idea Generation", "Spotting product, service and low-investment digital opportunities.", ["New opportunities", "Product & service ideas", "Low-investment models"], "", "Gives a project a reason to exist."],
+    ["🏷️", "Product Pricing & Profit Strategy", "Weighing cost, selling price and margin while keeping prices customer-friendly.", ["Buying & selling prices", "Profit margins", "Affordability"], "", "Balances what customers can pay with what keeps an idea going."],
+    ["📈", "Digital Business Planning", "Planning how an app or website could earn and grow.", ["Revenue ideas", "Monetisation", "Reinvesting in ads", "Online sales"], "", "Connects a product to a possible path for growth."],
+    ["🎮", "Game Analysis & Gameplay Feedback", "I enjoy playing games, working out how they tick and suggesting how they could be better.", ["Story & gameplay", "Spotting weak points", "Feature ideas", "Realism", "Player experience", "Engagement"], "", "Fresh feedback from a player’s point of view."],
+  ],
+};
+me.socials.forEach(x => { if (x.name === "Email" && !x.link && me.email) x.link = "mailto:" + me.email; });
+const ph = (t) => !/^(\[|Add )/.test(t) ? t : editing ? /* @__PURE__ */ React.createElement("span", { className: "ph", title: "Editable placeholder" }, t) : "Coming soon";
+const editing = location.hash === "#edit";
+const filled = (t) => Boolean(t) && !/^(\[|Add )/.test(t);
+const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function Scene() {
+  const ref = React.useRef(null);
+  const icons = React.useRef([]);
+  React.useEffect(() => {
+    const c = ref.current, g = c.getContext("2d");
+    const dots = Array.from({ length: 420 }, (_, i) => {
+      const y = 1 - (i + 0.5) / 210, r = Math.sqrt(1 - y * y), a = i * 2.39996;
+      return [r * Math.cos(a), y, r * Math.sin(a)];
+    });
+    let yaw = 0, pitch = 0.3, last = null, id, spin = 0, moved = 0, taps = 0;
+    const tap = () => {
+      if (++taps % 5 === 0) window.dispatchEvent(new Event("lab-secret"));
+    };
+    const down = (e) => {
+      moved = 0;
+      spin = 0;
+      last = [e.clientX, e.clientY];
+      c.setPointerCapture(e.pointerId);
+    };
+    const move = (e) => {
+      if (!last) return;
+      spin = (e.clientX - last[0]) * 0.01;
+      yaw += spin;
+      moved += Math.abs(e.clientX - last[0]) + Math.abs(e.clientY - last[1]);
+      pitch -= (e.clientY - last[1]) * 0.01;
+      last = [e.clientX, e.clientY];
+    };
+    const up = (e) => {
+      if (last && moved < 6 && e.type === "pointerup") tap();
+      last = null;
+    };
+    c.addEventListener("pointerdown", down);
+    c.addEventListener("pointermove", move);
+    c.addEventListener("pointerup", up);
+    c.addEventListener("pointercancel", up);
+    const paint = () => {
+      if (!last && !motion.matches) {
+        yaw += 5e-3 + spin;
+        spin *= 0.94;
+      }
+      g.clearRect(0, 0, 600, 600);
+      const shade = g.createRadialGradient(225, 210, 30, 300, 300, 290);
+      shade.addColorStop(0, cv("soft", 0.9));
+      shade.addColorStop(0.5, cv("acc"));
+      shade.addColorStop(1, cv("deep"));
+      g.fillStyle = shade;
+      g.beginPath();
+      g.arc(300, 300, 290, 0, 7);
+      g.fill();
+      const project = (x, y, z) => {
+        const X = x * Math.cos(yaw) + z * Math.sin(yaw), Z = z * Math.cos(yaw) - x * Math.sin(yaw);
+        return [300 + X * 285, 300 + (y * Math.cos(pitch) - Z * Math.sin(pitch)) * 285, y * Math.sin(pitch) + Z * Math.cos(pitch)];
+      };
+      g.strokeStyle = cv("pale", 0.45);
+      g.lineWidth = 2;
+      for (let n = 0; n < 11; n++) {
+        g.beginPath();
+        let pen = false;
+        for (let t = 0; t <= 80; t++) {
+          const a = t / 80 * Math.PI * 2;
+          const m = n * Math.PI / 6, lat = (n - 8) * 0.5;
+          const p = n < 6 ? project(Math.sin(a) * Math.cos(m), Math.cos(a), Math.sin(a) * Math.sin(m)) : project(Math.cos(lat) * Math.cos(a), Math.sin(lat), Math.cos(lat) * Math.sin(a));
+          if (p[2] > 0) {
+            pen ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]);
+            pen = true;
+          } else pen = false;
+        }
+        g.stroke();
+      }
+      g.fillStyle = cv("soft");
+      dots.forEach(([x, y, z]) => {
+        const X = x * Math.cos(yaw) + z * Math.sin(yaw), Z = z * Math.cos(yaw) - x * Math.sin(yaw);
+        const Y = y * Math.cos(pitch) - Z * Math.sin(pitch), F = y * Math.sin(pitch) + Z * Math.cos(pitch);
+        if (F > 0) {
+          g.beginPath();
+          g.arc(300 + X * 280, 300 + Y * 280, 1 + F * 3, 0, 7);
+          g.fill();
+        }
+      });
+      icons.current.forEach((el, i) => {
+        const a = i * Math.PI / 3, x = Math.sin(a) * 0.93, y = i % 2 ? 0.36 : -0.36, z = Math.cos(a) * 0.93;
+        const X = x * Math.cos(yaw) + z * Math.sin(yaw), Z = z * Math.cos(yaw) - x * Math.sin(yaw);
+        const Y = y * Math.cos(pitch) - Z * Math.sin(pitch), F = y * Math.sin(pitch) + Z * Math.cos(pitch);
+        el.style.left = 50 + X * 38 + "%";
+        el.style.top = 50 + Y * 38 + "%";
+        el.style.opacity = F > 0 ? 0.5 + F / 2 : 0;
+        el.style.visibility = F > 0 ? "visible" : "hidden";
+        el.style.transform = `translate(-50%, -50%) scale(${0.7 + Math.max(F, 0) * 0.4})`;
+      });
+    };
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let visible = true;
+    const loop = () => {
+      paint();
+      id = requestAnimationFrame(loop);
+    };
+    const sync = () => {
+      cancelAnimationFrame(id);
+      if (visible && !motion.matches) loop();
+      else paint();
+    };
+    const redraw = () => motion.matches && paint();
+    const key = (e) => {
+      if (e.key === "Enter" && !e.repeat) tap();
+      const step = { ArrowLeft: [-0.2, 0], ArrowRight: [0.2, 0], ArrowUp: [0, 0.2], ArrowDown: [0, -0.2] }[e.key];
+      if (!step) return;
+      e.preventDefault();
+      yaw += step[0];
+      pitch += step[1];
+      redraw();
+    };
+    c.addEventListener("pointermove", redraw);
+    c.addEventListener("keydown", key);
+    motion.addEventListener("change", sync);
+    const io = new IntersectionObserver(([x]) => {
+      visible = x.isIntersecting;
+      sync();
+    });
+    io.observe(c);
+    sync();
+    window.addEventListener("theme", redraw);
+    return () => {
+      window.removeEventListener("theme", redraw);
+      cancelAnimationFrame(id);
+      io.disconnect();
+      motion.removeEventListener("change", sync);
+      c.removeEventListener("pointerdown", down);
+      c.removeEventListener("pointermove", move);
+      c.removeEventListener("pointermove", redraw);
+      c.removeEventListener("pointerup", up);
+      c.removeEventListener("pointercancel", up);
+      c.removeEventListener("keydown", key);
+    };
+  }, []);
+  const nodes = [["AI Apps & Websites", 18, 9], ["AI Video", 82, 9], ["AI Experiments", 18, 91], ["Game Ideas", 82, 91]];
+  return /* @__PURE__ */ React.createElement("div", { className: "relative mx-auto max-w-2xl h-[30rem] flex items-center justify-center", role: "group", "aria-label": "Interactive orb" }, Array.from({ length: 24 }, (_, i) => /* @__PURE__ */ React.createElement("span", { key: i, "aria-hidden": "true", className: "particle", style: { left: i * 41 % 97 + "%", top: i * 67 % 93 + "%", width: 2 + i % 3, height: 2 + i % 3, animationDelay: -i * 0.7 + "s" } })), /* @__PURE__ */ React.createElement("svg", { className: "absolute inset-0 w-full h-full", viewBox: "0 0 100 100", preserveAspectRatio: "none", "aria-hidden": "true" }, nodes.map(([n, x, y]) => /* @__PURE__ */ React.createElement("line", { key: n, className: "link", x1: "50", y1: "50", x2: x, y2: y, vectorEffect: "non-scaling-stroke" }))), /* @__PURE__ */ React.createElement("div", { className: "relative w-56 h-56 md:w-72 md:h-72" }, /* @__PURE__ */ React.createElement("canvas", { ref, width: "600", height: "600", tabIndex: "0", style: { touchAction: "none" }, "aria-label": "Rotating orb. Drag or use arrow keys to turn it.", className: "orb w-full h-full rounded-full cursor-grab active:cursor-grabbing" }), me.socials.map((x, i) => {
+    const Tag = x.link ? "a" : "span";
+    return /* @__PURE__ */ React.createElement(Tag, { key: x.name, ref: (el) => icons.current[i] = el, ...x.link ? { href: x.link, target: "_blank", rel: "noopener noreferrer", "aria-label": x.name } : { role: "img", "aria-label": x.name + " placeholder, no link yet" }, title: x.name, style: { color: x.color }, className: "absolute w-9 h-9 rounded-full bg-white flex items-center justify-center text-lg" }, /* @__PURE__ */ React.createElement("i", { className: x.icon, "aria-hidden": "true" }));
+  })), nodes.map(([n, x, y], i) => /* @__PURE__ */ React.createElement("a", { key: n, href: "#projects", style: { left: x + "%", top: y + "%" }, className: "node absolute -translate-x-1/2 -translate-y-1/2 w-28 sm:w-40 min-h-[3rem] flex items-center justify-center text-center rounded-full border border-soft/50 bg-panel/90 px-3 py-2 text-xs sm:text-sm font-semibold" }, n)));
+}
+function Waves() {
+  const box = React.useRef(null);
+  React.useEffect(() => {
+    const io = new IntersectionObserver(([x]) => box.current.style.animationPlayState = x.isIntersecting ? "running" : "paused");
+    io.observe(box.current);
+    return () => io.disconnect();
+  }, []);
+  const ribbon = (cx, cy, rx, ry, turn) => Array.from({ length: 26 }, (_, i) => {
+    const k = i * 9;
+    return /* @__PURE__ */ React.createElement("path", { key: cx + "-" + i, d: `M ${cx - rx - k} ${cy} C ${cx - k} ${cy - ry - k * 2}, ${cx + k / 2} ${cy + k}, ${cx + rx + k} ${cy - k} S ${cx + k} ${cy + ry + k}, ${cx - rx - k} ${cy}`, transform: `rotate(${turn + i * 1.5} ${cx} ${cy})` });
+  });
+  return /* @__PURE__ */ React.createElement("svg", { ref: box, className: "waves absolute inset-0 w-full h-full", viewBox: "0 0 1200 700", preserveAspectRatio: "xMidYMid slice", fill: "none", style: { stroke: "rgb(var(--acc))" }, strokeOpacity: ".3", "aria-hidden": "true" }, ribbon(1020, 260, 170, 260, -35), ribbon(120, 300, 130, 230, 60));
+}
+function Socials() {
+  return /* @__PURE__ */ React.createElement("div", { className: "flex flex-wrap justify-center gap-3" }, me.socials.map((x) => x.link ? /* @__PURE__ */ React.createElement("a", { key: x.name, href: x.link, target: "_blank", rel: "noopener noreferrer", "aria-label": x.name, title: x.name, style: { color: x.color }, className: "w-12 h-12 rounded-full bg-white flex items-center justify-center text-xl transition hover:-translate-y-1" }, /* @__PURE__ */ React.createElement("i", { className: x.icon, "aria-hidden": "true" })) : editing && /* @__PURE__ */ React.createElement("span", { key: x.name, className: "rounded-full border border-dashed border-white/40 px-4 py-2 text-sm opacity-60" }, /* @__PURE__ */ React.createElement("i", { className: x.icon + " mr-2", "aria-hidden": "true" }), x.name, ": add link")));
+}
+function Glow() {
+  const ref = React.useRef(null);
+  React.useEffect(() => {
+    const move = (e) => {
+      if (e.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      ref.current.style.opacity = 1;
+      ref.current.style.transform = `translate(${e.clientX - 200}px, ${e.clientY - 200}px)`;
+    };
+    window.addEventListener("pointermove", move);
+    return () => window.removeEventListener("pointermove", move);
+  }, []);
+  return /* @__PURE__ */ React.createElement("div", { ref, "aria-hidden": "true", className: "fixed top-0 left-0 w-[400px] h-[400px] rounded-full pointer-events-none z-30 opacity-0 mix-blend-screen", style: { background: "radial-gradient(circle, rgb(var(--acc)/.3), transparent 70%)" } });
+}
+function reply(q) {
+  const t = q.toLowerCase();
+  const has = (re) => re.test(t);
+  if (has(/contact|email|mail|whatsapp|hire|collab|যোগাযোগ|jogajog/)) return "Use the Contact section below to get in touch with " + me.name + ".";
+  if (has(/tool|claude|flow|studio|টুল/)) return me.name + " works with " + me.tools.map((x) => x[0]).join(", ") + ".";
+  if (has(/project|work|portfolio|কাজ|প্রজেক্ট|kaj/)) return me.projects.length ? "AI Projects: " + me.projects.map((x) => x.name).join(", ") + "." : "Selected projects will appear in the AI Projects section soon.";
+  if (has(/skill|can|দক্ষতা|paro|pare/)) return "His core areas are " + me.skills.map((x) => x[1]).join(", ") + ".";
+  if (has(/who|about|sabid|name|কে|সম্পর্কে|porichoy/)) return me.name + " is an AI Creator & Digital Innovator who turns creative ideas into reality using AI.";
+  if (has(/\b(hi|hello|hey|salam)\b|হাই|হ্যালো|সালাম/)) return "Hello! Ask me about Sabid’s projects, skills or tools.";
+  return "I can’t answer that while the AI is offline. Please try again shortly.";
+}
+let lastSection = "top";
+let chatLog = [];
+function Chat({ float, start }) {
+  const [msgs, setMsgs] = React.useState(chatLog), [input, setInput] = React.useState(""), [busy, setBusy] = React.useState(false);
+  const box = React.useRef(null), lock = React.useRef(false);
+  React.useEffect(() => {
+    chatLog = msgs;
+  }, [msgs]);
+  React.useEffect(() => {
+    box.current.scrollTop = box.current.scrollHeight;
+  }, [msgs, busy]);
+  const send = async (q) => {
+    q = q.trim();
+    if (!q || lock.current) return;
+    lock.current = true;
+    setBusy(true);
+    setInput("");
+    const history = msgs.filter((m) => m.ai || m.me);
+    setMsgs((m) => [...m, { me: true, text: q }]);
+    let out;
+    try {
+      if (!me.aiEndpoint) throw new Error("off");
+      const res = await fetch(me.aiEndpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: q, section: lastSection, history }), signal: AbortSignal.timeout(12e3) });
+      const data = await res.json();
+      if (!res.ok || !data.answer) throw new Error(data.error);
+      out = { ai: true, text: data.answer };
+    } catch (e) {
+      out = { text: reply(q), note: "Basic reply, not AI. The AI is unavailable right now." };
+    }
+    setMsgs((m) => [...m, out]);
+    setBusy(false);
+    lock.current = false;
+  };
+  React.useEffect(() => {
+    if (start) send(start.q);
+  }, [start]);
+  return /* @__PURE__ */ React.createElement("div", { className: "rounded-2xl border border-acc bg-panel p-4 text-[1rem] text-left" }, /* @__PURE__ */ React.createElement("div", { ref: box, role: "log", "aria-live": "polite", className: "h-[min(20rem,42vh)] overflow-y-auto space-y-2 pr-1" }, msgs.map((m, i) => /* @__PURE__ */ React.createElement("div", { key: i, className: "w-fit max-w-[85%] break-words whitespace-pre-wrap rounded-2xl px-4 py-2 " + (m.me ? "ml-auto bg-acc" : "bg-white/10") }, m.text, !m.me && /* @__PURE__ */ React.createElement("span", { className: "block text-xs opacity-60 mt-1" }, m.ai ? "AI answer, may be wrong" : m.note))), busy && /* @__PURE__ */ React.createElement("p", { role: "status" }, "Thinking…")), !float && /* @__PURE__ */ React.createElement("div", { className: "flex flex-wrap gap-2 my-2" }, ["Who is Sabid?", "Skills", "Projects", "Contact"].map((q) => /* @__PURE__ */ React.createElement("button", { key: q, disabled: busy, onClick: () => send(q), className: chip }, q))), /* @__PURE__ */ React.createElement("div", { className: "flex gap-2 mt-2" }, /* @__PURE__ */ React.createElement("input", { autoFocus: float, value: input, maxLength: 400, onChange: (e) => setInput(e.target.value), onKeyDown: (e) => e.key === "Enter" && !e.nativeEvent.isComposing && send(input), "aria-label": float ? "Ask the companion" : "Your question", placeholder: "Ask me anything…", className: "flex-1 min-w-0 rounded-full bg-black/40 border border-white/20 px-4 py-2" }), /* @__PURE__ */ React.createElement("button", { disabled: busy, onClick: () => send(input), className: "rounded-full bg-acc px-4 py-2 font-semibold disabled:opacity-50" }, "Send")));
+}
+const pick = (a) => a[Math.floor(Math.random() * a.length)];
+function Secret() {
+  const [open, setOpen] = React.useState(false);
+  React.useEffect(() => {
+    const show = () => setOpen(true);
+    let typed = "";
+    const key = (e) => {
+      if (e.key === "Escape") setOpen(false);
+      if (/INPUT|TEXTAREA/.test(e.target.tagName) || e.key.length !== 1) return;
+      typed = (typed + e.key.toLowerCase()).slice(-5);
+      if (typed === "sabid") setOpen(true);
+    };
+    window.addEventListener("lab-secret", show);
+    window.addEventListener("keydown", key);
+    return () => {
+      window.removeEventListener("lab-secret", show);
+      window.removeEventListener("keydown", key);
+    };
+  }, []);
+  return /* @__PURE__ */ React.createElement("div", { role: "status", className: "fixed bottom-4 inset-x-4 z-50 flex justify-center pointer-events-none" }, open && /* @__PURE__ */ React.createElement("div", { className: "pointer-events-auto max-w-md rounded-2xl border border-soft bg-panel p-4 shadow-[0_0_30px_rgb(var(--acc)/.6)]" }, /* @__PURE__ */ React.createElement("p", null, me.secret), /* @__PURE__ */ React.createElement("button", { onClick: () => setOpen(false), className: "mt-2 underline text-sm" }, "Close")));
+}
+function Archive({ card }) {
+  const [detail, setDetail] = React.useState(null);
+  if (!me.projects.length) return /* @__PURE__ */ React.createElement("div", { className: "max-w-2xl mx-auto text-center rounded-3xl border border-dashed border-soft/50 bg-white/5 p-10" }, /* @__PURE__ */ React.createElement("span", { className: "text-4xl", "aria-hidden": "true" }, "✨"), /* @__PURE__ */ React.createElement("h3", { className: "display text-2xl font-bold mt-3" }, "Selected work is on its way"), /* @__PURE__ */ React.createElement("p", { className: "mt-2 opacity-75" }, "AI websites, apps, videos, experiments and ideas will be showcased here."), /* @__PURE__ */ React.createElement("a", { href: "#contact", className: "inline-block mt-5 underline text-pale" }, "Ask me about a project"));
+  return /* @__PURE__ */ React.createElement("div", { className: "grid md:grid-cols-2 gap-6" }, me.projects.map((p) => /* @__PURE__ */ React.createElement("article", { key: p.name, className: card + " overflow-hidden" }, /* @__PURE__ */ React.createElement("div", { className: "aspect-video bg-gradient-to-br from-deep to-acc flex items-center justify-center" }, p.video ? /* @__PURE__ */ React.createElement("video", { src: p.video, poster: p.image || void 0, controls: true, preload: "none", className: "w-full h-full object-cover" }) : p.image ? /* @__PURE__ */ React.createElement("img", { src: p.image, alt: p.name, loading: "lazy", className: "w-full h-full object-cover" }) : /* @__PURE__ */ React.createElement("span", { className: "display text-xl font-bold" }, p.type)), /* @__PURE__ */ React.createElement("div", { className: "p-6" }, /* @__PURE__ */ React.createElement("span", { className: "rounded-full border border-soft/60 px-3 py-1 text-xs font-semibold text-pale" }, p.type), /* @__PURE__ */ React.createElement("h3", { className: "text-2xl font-bold mt-3" }, p.name), /* @__PURE__ */ React.createElement("p", { className: "mt-2 opacity-75" }, p.text), p.tools && /* @__PURE__ */ React.createElement("p", { className: "mt-2 text-sm" }, "Built with: ", p.tools), /* @__PURE__ */ React.createElement("button", { onClick: () => setDetail(p), className: chip + "mt-4 mr-4" }, "View details"), p.link && /* @__PURE__ */ React.createElement("a", { href: p.link, target: "_blank", rel: "noopener noreferrer", className: "inline-block mt-4 underline text-pale" }, "Visit project")))), detail && /* @__PURE__ */ React.createElement(XRay, { p: detail, close: () => setDetail(null) }));
+}
+function Progress() {
+  const ref = React.useRef(null);
+  React.useEffect(() => {
+    const on = () => {
+      const h = document.documentElement;
+      ref.current.style.transform = `scaleX(${h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)})`;
+    };
+    window.addEventListener("scroll", on, { passive: true });
+    on();
+    return () => window.removeEventListener("scroll", on);
+  }, []);
+  return /* @__PURE__ */ React.createElement("div", { ref, "aria-hidden": "true", className: "fixed top-0 inset-x-0 h-1 z-50 origin-left bg-soft" });
+}
+const THEMES = {
+  // acc, soft, pale, deep, base, panel
+  "Midnight Purple": "139 16 232,181 123 255,217 184 255,58 6 114,7 4 15,18 11 31",
+  "Cyber Blue": "0 87 217,56 189 248,186 230 253,8 40 100,3 8 18,8 18 36",
+  "Neon Green": "15 122 62,61 220 132,187 247 208,6 60 34,3 12 8,8 24 16",
+  "Sunset Orange": "194 65 12,251 146 60,254 215 170,100 35 5,15 7 3,30 16 8"
+};
+const T = {};
+const cv = (k, a = 1) => "rgba(" + T[k].split(" ") + "," + a + ")";
+const applyTheme = (name) => {
+  THEMES[name].split(",").forEach((v, i) => {
+    const k = ["acc", "soft", "pale", "deep", "base", "panel"][i];
+    T[k] = v;
+    document.documentElement.style.setProperty("--" + k, v);
+  });
+  window.dispatchEvent(new Event("theme"));
+};
+let savedTheme = "Midnight Purple";
+applyTheme(savedTheme);
+const chip = "min-h-[44px] rounded-full border border-soft px-4 py-2 text-sm font-semibold hover:bg-acc/60 transition-colors ";
+const panel = "rounded-3xl border border-soft/40 bg-panel p-6 ";
+const go = (id) => {
+  const el = document.getElementById(id);
+  el && el.scrollIntoView();
+};
+function XRay({ p, close }) {
+  const ref = React.useRef(null);
+  React.useEffect(() => {
+    ref.current.showModal();
+  }, []);
+  const x = p.xray || {};
+  const rows = [["Overview", p.text], ["The idea", x.idea], ["Inspiration", x.inspiration], ["Tools", p.tools], ["Challenges", x.challenges], ["Result", x.result]].filter((r) => r[1]);
+  const steps = me.process.map((s, i) => [s.step, (x.steps || [])[i]]).filter((r) => r[1]);
+  return /* @__PURE__ */ React.createElement("dialog", { ref, onClose: close, "aria-label": p.name + " details", className: "pop w-[min(42rem,94vw)] max-h-[88vh] rounded-3xl border border-soft bg-panel text-white p-6 backdrop:bg-black/80" }, /* @__PURE__ */ React.createElement("button", { onClick: () => ref.current.close(), className: chip + "float-right" }, "Close"), /* @__PURE__ */ React.createElement("p", { className: "text-pale font-bold" }, p.type), /* @__PURE__ */ React.createElement("h3", { className: "display text-3xl font-bold" }, p.name), (p.video || p.image) && /* @__PURE__ */ React.createElement("div", { className: "aspect-video my-4 rounded-xl overflow-hidden" }, p.video ? /* @__PURE__ */ React.createElement("video", { src: p.video, poster: p.image || void 0, controls: true, className: "w-full h-full" }) : /* @__PURE__ */ React.createElement("img", { src: p.image, alt: p.name, className: "w-full h-full object-cover" })), rows.map(([h, v]) => /* @__PURE__ */ React.createElement("div", { key: h, className: "mt-3" }, /* @__PURE__ */ React.createElement("h4", { className: "font-bold text-pale" }, h), /* @__PURE__ */ React.createElement("p", null, v))), steps.length > 0 && /* @__PURE__ */ React.createElement("ol", { className: "border-l-2 border-acc mt-4" }, steps.map(([h, v]) => /* @__PURE__ */ React.createElement("li", { key: h, className: "pl-4 pb-3" }, /* @__PURE__ */ React.createElement("b", null, h), /* @__PURE__ */ React.createElement("p", { className: "opacity-75" }, v)))), p.link && /* @__PURE__ */ React.createElement("a", { href: p.link, target: "_blank", rel: "noopener noreferrer", className: "inline-block mt-4 underline" }, "Visit project"));
+}
+const CURIOUS = [
+  // [what the character asks, question sent to the chat]
+  ["Curious who’s behind all this? 👀", "Who is Sabid?"],
+  ["Want to peek at the projects? 🛠️", "What projects are here?"],
+  ["Which AI tools are in the mix? ✨", "Which tools does he use?"],
+  ["What can he create with AI? 🤔", "What can he create with AI?"],
+  ["Think games could be better? 🎮", "Tell me about his game analysis."],
+  ["Got an idea of your own? 💌", "How can I contact him?"]
+];
+function Buddy() {
+  const eyes = React.useRef(null), body = React.useRef(null), next = React.useRef(0);
+  const [tip, setTip] = React.useState(null), [open, setOpen] = React.useState(false), [used, setUsed] = React.useState(false);
+  const [start, setStart] = React.useState(null), [muted, setMuted] = React.useState(false), [hidden, setHidden] = React.useState(false);
+  const ask = () => setTip(CURIOUS[next.current++ % CURIOUS.length]);
+  const openChat = () => {
+    setUsed(true);
+    setOpen(true);
+    setTip(null);
+  };
+  React.useEffect(() => {
+    const look = (e) => {
+      if (!body.current) return;
+      const r = body.current.getBoundingClientRect(), dx = e.clientX - r.x - r.width / 2, dy = e.clientY - r.y - r.height / 2, d = Math.hypot(dx, dy) || 1;
+      eyes.current.style.transform = "translate(" + dx / d * 3 + "px," + dy / d * 3 + "px)";
+    };
+    window.addEventListener("pointermove", look);
+    window.addEventListener("pointerdown", look);
+    const io = new IntersectionObserver((l) => l.forEach((x) => x.isIntersecting && (lastSection = x.target.id)), { rootMargin: "-45% 0px -50% 0px" });
+    document.querySelectorAll("header[id], section[id], footer[id]").forEach((el) => io.observe(el));
+    return () => {
+      window.removeEventListener("pointermove", look);
+      window.removeEventListener("pointerdown", look);
+      io.disconnect();
+    };
+  }, []);
+  React.useEffect(() => {
+    if (open || muted || hidden) return;
+    const id = setTimeout(() => tip ? setTip(null) : ask(), tip ? 9e3 : next.current ? 2e4 : 4e3);
+    return () => clearTimeout(id);
+  }, [tip, open, muted, hidden]);
+  if (hidden) return /* @__PURE__ */ React.createElement("button", { onClick: () => setHidden(false), "aria-label": "Show the glowing character", className: "fixed bottom-4 left-4 z-40 w-11 h-11 rounded-full bg-acc/60" }, "✦");
+  const close = () => {
+    setOpen(false);
+    setTip(null);
+    body.current.focus();
+  };
+  return /* @__PURE__ */ React.createElement("div", { className: "fixed bottom-4 left-4 z-40", onKeyDown: (e) => e.key === "Escape" && close() }, used && /* @__PURE__ */ React.createElement("div", { hidden: !open, className: "pop mb-2 w-[min(26rem,calc(100vw-2rem))]" }, /* @__PURE__ */ React.createElement("div", { className: "flex gap-2 mb-2" }, /* @__PURE__ */ React.createElement("button", { onClick: close, className: chip + "bg-panel" }, "Close chat"), /* @__PURE__ */ React.createElement("button", { onClick: () => setMuted(!muted), "aria-pressed": muted, className: chip + "bg-panel" }, muted ? "Unmute" : "Mute"), /* @__PURE__ */ React.createElement("button", { onClick: () => {
+    setHidden(true);
+    setOpen(false);
+    setUsed(false);
+    setStart(null);
+  }, className: chip + "bg-panel" }, "Hide")), /* @__PURE__ */ React.createElement(Chat, { float: true, start })), !open && tip && /* @__PURE__ */ React.createElement("button", { onClick: openChat, className: "pop block mb-2 max-w-[15rem] text-left rounded-2xl rounded-bl-sm border border-soft bg-panel p-3 text-sm shadow-[0_0_20px_rgb(var(--acc)/.4)]" }, tip[0], /* @__PURE__ */ React.createElement("span", { className: "block text-xs text-pale mt-1" }, "Tap to chat →")), /* @__PURE__ */ React.createElement("button", { ref: body, onClick: () => open ? close() : openChat(), onPointerEnter: (e) => e.pointerType === "mouse" && !open && !muted && !tip && ask(), "aria-expanded": open, "aria-label": "Glowing character. Open the chat.", className: "buddy relative w-12 h-12 flex items-center justify-center" }, /* @__PURE__ */ React.createElement("span", { "aria-hidden": "true", className: "antenna" }), /* @__PURE__ */ React.createElement("span", { "aria-hidden": "true", className: "cheek left-1.5" }), /* @__PURE__ */ React.createElement("span", { "aria-hidden": "true", className: "cheek right-1.5" }), /* @__PURE__ */ React.createElement("span", { ref: eyes, className: "flex gap-2.5 -mt-1", "aria-hidden": "true" }, /* @__PURE__ */ React.createElement("i", { className: "eye" }), /* @__PURE__ */ React.createElement("i", { className: "eye" })), /* @__PURE__ */ React.createElement("span", { "aria-hidden": "true", className: "smile" })));
+}
+function ContactForm() {
+  const [state, setState] = React.useState("idle"), [draft, setDraft] = React.useState("");
+  const send = async (e) => {
+    const form = e.currentTarget.closest("[data-contact]");
+    const bad = [...form.querySelectorAll("[required]")].find((x) => !x.value.trim() || !x.checkValidity());
+    if (bad) {
+      bad.focus();
+      return setState("invalid");
+    }
+    const data = Object.fromEntries([...form.querySelectorAll("[name]")].map((x) => [x.name, x.value]));
+    setState("busy");
+    setDraft("mailto:" + me.email + "?subject=" + encodeURIComponent("Portfolio message from " + data.name) + "&body=" + encodeURIComponent(data.message + "\n\nReply to: " + data.email));
+    try {
+      const res = await fetch("https://formsubmit.co/ajax/" + me.email, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ ...data, _subject: "New message from your portfolio" }), signal: AbortSignal.timeout(15e3) });
+      const out = await res.json();
+      if (!res.ok || String(out.success) !== "true") throw new Error();
+      form.querySelectorAll("[name]").forEach((x) => x.value = "");
+      setState("sent");
+    } catch (err) {
+      setState("error");
+    }
+  };
+  const field = "w-full rounded-xl bg-black/40 border border-white/20 px-4 py-3";
+  return /* @__PURE__ */ React.createElement("div", { "data-contact": true, className: "mt-6 max-w-md mx-auto grid gap-3 text-left" }, /* @__PURE__ */ React.createElement("input", { name: "_honey", tabIndex: "-1", autoComplete: "off", "aria-hidden": "true", className: "hidden" }), /* @__PURE__ */ React.createElement("input", { name: "name", required: true, maxLength: "80", autoComplete: "name", "aria-label": "Your name", placeholder: "Your name", className: field }), /* @__PURE__ */ React.createElement("input", { name: "email", type: "email", required: true, maxLength: "120", autoComplete: "email", "aria-label": "Your email", placeholder: "Your email", className: field }), /* @__PURE__ */ React.createElement("textarea", { name: "message", required: true, maxLength: "1500", rows: "4", "aria-label": "Your message", placeholder: "Your message", className: field }), /* @__PURE__ */ React.createElement("button", { type: "button", onClick: send, disabled: state === "busy", className: "rounded-full bg-acc px-6 py-3 font-bold disabled:opacity-50" }, state === "busy" ? "Sending…" : "Send message"), /* @__PURE__ */ React.createElement("p", { role: "status", className: "text-center text-sm" }, state === "busy" ? "Sending…" : state === "invalid" ? "Please fill in your name, a valid email and a message." : state === "sent" ? "Thank you! Your message was sent." : state === "error" ? /* @__PURE__ */ React.createElement(React.Fragment, null, "It couldn’t be sent from here. ", /* @__PURE__ */ React.createElement("a", { className: "underline font-bold", href: draft }, "Send it with your email app")) : ""));
+}
+function Blueprint() {
+  const [idea, setIdea] = React.useState(""), [busy, setBusy] = React.useState(false), [plan, setPlan] = React.useState(null), [error, setError] = React.useState("");
+  const make = async (q) => {
+    q = q.trim();
+    if (busy) return;
+    if (q.length < 5) return setError("Describe your idea in a few words.");
+    setIdea(q);
+    setBusy(true);
+    setError("");
+    setPlan(null);
+    try {
+      const res = await fetch("/api/blueprint", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ idea: q }), signal: AbortSignal.timeout(12e3) });
+      const data = await res.json();
+      if (!res.ok || !data.build) throw new Error();
+      setPlan({ ...data, idea: q });
+    } catch (e) {
+      setError("The AI couldn’t create a plan right now. Please try again shortly.");
+    }
+    setBusy(false);
+  };
+  const share = () => {
+    const box2 = document.querySelector("#contact textarea");
+    box2.value = ("I’d like to build this: " + idea.trim() + (plan ? "\n\nAI plan: " + plan.build : "")).slice(0, 1500);
+    document.getElementById("contact").scrollIntoView();
+    box2.focus({ preventScroll: true });
+  };
+  const box = "rounded-2xl border border-white/10 bg-white/5 p-5";
+  return /* @__PURE__ */ React.createElement("div", { className: "rounded-3xl border border-acc/60 bg-panel p-6 md:p-10 shadow-[0_0_45px_rgb(var(--acc)/.3)]" }, /* @__PURE__ */ React.createElement("div", { className: "flex flex-col sm:flex-row gap-3" }, /* @__PURE__ */ React.createElement("input", { value: idea, maxLength: 300, onChange: (e) => setIdea(e.target.value), onKeyDown: (e) => e.key === "Enter" && !e.nativeEvent.isComposing && make(idea), "aria-label": "Your idea", placeholder: "An app for my small shop…", className: "flex-1 min-w-0 rounded-full bg-black/40 border border-white/20 px-5 py-4" }), /* @__PURE__ */ React.createElement("button", { disabled: busy, onClick: () => make(idea), className: "rounded-full bg-acc px-7 py-4 font-bold disabled:opacity-60" }, busy ? "Thinking…" : "Create AI plan")), /* @__PURE__ */ React.createElement("div", { className: "flex flex-wrap gap-2 mt-3" }, ["A website for a local bakery", "A short video about saving water", "A game about a lost robot"].map((x) => /* @__PURE__ */ React.createElement("button", { key: x, disabled: busy, onClick: () => make(x), className: chip }, x))), idea.trim().length >= 5 && /* @__PURE__ */ React.createElement("button", { onClick: share, className: "mt-4 underline font-semibold text-pale" }, "Send this idea to Sabid →"), /* @__PURE__ */ React.createElement("p", { className: "mt-3 text-xs opacity-60" }, "Your idea is sent to Google’s AI. Please keep private details out."), /* @__PURE__ */ React.createElement("div", { "aria-live": "polite" }, error && /* @__PURE__ */ React.createElement("p", { className: "mt-5 text-pale" }, error), plan && /* @__PURE__ */ React.createElement("div", { className: "pop mt-6 grid md:grid-cols-2 gap-4 break-words" }, /* @__PURE__ */ React.createElement("div", { className: box }, /* @__PURE__ */ React.createElement("h3", { className: "font-bold text-pale" }, "What we could build"), /* @__PURE__ */ React.createElement("p", { className: "mt-2" }, plan.build)), plan.tools.length > 0 && /* @__PURE__ */ React.createElement("div", { className: box }, /* @__PURE__ */ React.createElement("h3", { className: "font-bold text-pale" }, "AI tools to try"), /* @__PURE__ */ React.createElement("ul", { className: "flex flex-wrap gap-2 mt-3" }, plan.tools.map((t) => /* @__PURE__ */ React.createElement("li", { key: t, className: "rounded-full border border-soft/60 px-3 py-1 text-sm" }, t)))), plan.prompt && /* @__PURE__ */ React.createElement("div", { className: box }, /* @__PURE__ */ React.createElement("h3", { className: "font-bold text-pale" }, "A first prompt"), /* @__PURE__ */ React.createElement("p", { className: "mt-2 font-mono text-sm" }, plan.prompt)), plan.steps.length > 0 && /* @__PURE__ */ React.createElement("div", { className: box }, /* @__PURE__ */ React.createElement("h3", { className: "font-bold text-pale" }, "Steps"), /* @__PURE__ */ React.createElement("ol", { className: "mt-2 list-decimal pl-5 space-y-1" }, plan.steps.map((t, i) => /* @__PURE__ */ React.createElement("li", { key: i }, t)))), /* @__PURE__ */ React.createElement("div", { className: "md:col-span-2 flex flex-wrap items-center justify-between gap-3" }, /* @__PURE__ */ React.createElement("span", { className: "text-sm opacity-60" }, "AI suggestion, may be wrong"), /* @__PURE__ */ React.createElement("button", { onClick: share, className: "rounded-full bg-acc px-6 py-3 font-bold" }, "Build this with me →")))));
+}
+function Skill({ k, big, card }) {
+  const [icon, name, text, list, tools, value] = k;
+  const extra = name === "AI-Powered App Creation" ? /* @__PURE__ */ React.createElement("p", { className: "mt-4 rounded-2xl bg-acc/15 p-4 text-sm" }, /* @__PURE__ */ React.createElement("b", null, "Project concept:"), " a customisable keyboard app with AI typing help, grammar and writing fixes, professional editing and translation.") : name === "AI Video Creation" ? /* @__PURE__ */ React.createElement("p", { className: "mt-4 text-sm" }, /* @__PURE__ */ React.createElement("a", { className: "underline font-semibold text-pale", href: "https://www.youtube.com/@SilentStrength-h2b", target: "_blank", rel: "noopener noreferrer" }, "Watch my channel, Silent Strength →")) : null;
+  return /* @__PURE__ */ React.createElement("article", { className: card + " p-6 hover:-translate-y-1 " + (big ? "md:col-span-2 !border-acc bg-gradient-to-br from-deep/60 to-transparent md:p-9" : "") }, /* @__PURE__ */ React.createElement("span", { className: "inline-flex w-11 h-11 items-center justify-center rounded-xl bg-acc/30 text-xl", "aria-hidden": "true" }, icon), /* @__PURE__ */ React.createElement("h4", { className: "display font-bold mt-4 " + (big ? "text-3xl" : "text-xl") }, name), /* @__PURE__ */ React.createElement("p", { className: "mt-2 opacity-85" }, text), /* @__PURE__ */ React.createElement("ul", { className: "flex flex-wrap gap-2 mt-4" }, list.map((x) => /* @__PURE__ */ React.createElement("li", { key: x, className: "rounded-full border border-white/15 px-3 py-1 text-xs" }, x))), extra, tools && /* @__PURE__ */ React.createElement("p", { className: "mt-4 text-sm" }, /* @__PURE__ */ React.createElement("span", { className: "text-pale font-semibold" }, "Tools:"), " ", tools), /* @__PURE__ */ React.createElement("p", { className: "mt-3 text-sm opacity-65 border-t border-white/10 pt-3" }, value));
+}
+function App() {
+  React.useEffect(() => {
+    const io = new IntersectionObserver((list) => list.forEach((x) => x.isIntersecting && x.target.classList.add("in")), { threshold: 0 });
+    document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+  const wrap = "max-w-6xl mx-auto px-6";
+  const sec = wrap + " py-20 md:py-28 reveal";
+  const card = "rounded-3xl border border-white/10 bg-white/5 transition duration-300 hover:border-soft/70 hover:shadow-[0_0_30px_rgb(var(--acc)/.3)]";
+  const head = (title, sub) => /* @__PURE__ */ React.createElement("div", { className: "mb-10" }, /* @__PURE__ */ React.createElement("h2", { className: "display text-4xl md:text-5xl font-bold" }, title), /* @__PURE__ */ React.createElement("p", { className: "mt-3 text-lg opacity-70 max-w-xl" }, sub));
+  const main = "rounded-full bg-acc px-7 py-3 font-semibold transition hover:-translate-y-1 hover:shadow-[0_0_25px_rgb(var(--acc))]";
+  return /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("a", { href: "#main", className: "sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:bg-white focus:text-black focus:px-4 focus:py-2 focus:rounded" }, "Skip to content"), /* @__PURE__ */ React.createElement(Glow, null), /* @__PURE__ */ React.createElement(Buddy, null), /* @__PURE__ */ React.createElement(Progress, null), /* @__PURE__ */ React.createElement(Secret, null), /* @__PURE__ */ React.createElement("nav", { "aria-label": "Main", className: wrap + " flex items-center justify-between py-5" }, /* @__PURE__ */ React.createElement("a", { href: "#top", className: "display text-xl font-bold tracking-wide" }, me.name, /* @__PURE__ */ React.createElement("span", { className: "text-soft" }, ".")), /* @__PURE__ */ React.createElement("a", { href: "#contact", className: "rounded-full border border-soft/60 px-5 py-2 text-sm font-semibold hover:bg-acc transition-colors" }, "Contact")), /* @__PURE__ */ React.createElement("main", { id: "main" }, /* @__PURE__ */ React.createElement("div", { className: "relative overflow-hidden" }, /* @__PURE__ */ React.createElement(Waves, null), /* @__PURE__ */ React.createElement("header", { id: "top", className: wrap + " relative grid lg:grid-cols-2 gap-8 items-center py-12 lg:py-20 text-center lg:text-left" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("p", { className: "inline-block rounded-full border border-soft/50 bg-acc/20 px-4 py-1 font-semibold text-pale" }, me.headline), /* @__PURE__ */ React.createElement("h1", { className: "text-5xl md:text-7xl font-bold tracking-tight mt-5" }, "Hi, I’m ", /* @__PURE__ */ React.createElement("span", { className: "text-soft" }, me.name, ".")), /* @__PURE__ */ React.createElement("p", { className: "display text-2xl md:text-3xl font-bold mt-3" }, me.tagline), /* @__PURE__ */ React.createElement("p", { className: "mt-5 text-lg opacity-80 max-w-xl mx-auto lg:mx-0" }, me.intro), /* @__PURE__ */ React.createElement("div", { className: "flex flex-wrap justify-center lg:justify-start gap-4 mt-8" }, /* @__PURE__ */ React.createElement("a", { href: "#projects", className: main }, "Explore my projects"), /* @__PURE__ */ React.createElement("a", { href: "#contact", className: "rounded-full border border-soft px-7 py-3 font-semibold transition hover:-translate-y-1" }, "Start a conversation"))), /* @__PURE__ */ React.createElement("div", { className: "min-w-0" }, /* @__PURE__ */ React.createElement(Scene, null)))), /* @__PURE__ */ React.createElement("section", { id: "about", className: sec }, /* @__PURE__ */ React.createElement("div", { className: "grid lg:grid-cols-[1fr_1.4fr] gap-10" }, /* @__PURE__ */ React.createElement("h2", { className: "display text-4xl md:text-5xl font-bold" }, "About me"), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("p", { className: "text-xl md:text-2xl leading-relaxed" }, me.about), /* @__PURE__ */ React.createElement("h3", { className: "mt-8 mb-3 font-semibold text-pale" }, "Tools I work with"), /* @__PURE__ */ React.createElement("ul", { id: "tools", className: "flex flex-wrap gap-3" }, me.tools.map(([n, , ic]) => /* @__PURE__ */ React.createElement("li", { key: n, className: "rounded-full bg-white/5 border border-white/10 px-4 py-2" }, ic, " ", n)))))), /* @__PURE__ */ React.createElement("section", { id: "projects", className: sec }, head("AI Projects", "Websites, apps, videos, experiments and ideas, shaped with AI."), /* @__PURE__ */ React.createElement(Archive, { card })), /* @__PURE__ */ React.createElement("section", { id: "blueprint", className: sec }, head("Try me: idea to AI plan", "Type an idea and watch AI turn it into a starting point."), /* @__PURE__ */ React.createElement(Blueprint, null)), /* @__PURE__ */ React.createElement("section", { id: "skills", className: sec }, head("Skills", "What I can plan, create, test and improve with AI."), /* @__PURE__ */ React.createElement("p", { className: "mb-4 text-sm font-semibold uppercase tracking-widest text-pale" }, "Hands-on creation"), /* @__PURE__ */ React.createElement("div", { className: "grid md:grid-cols-2 gap-5" }, me.skills.slice(0, 5).map((k, i) => /* @__PURE__ */ React.createElement(Skill, { key: k[1], k, big: i === 0, card }))), /* @__PURE__ */ React.createElement("h3", { className: "display text-3xl font-bold mt-16" }, "Business Thinking & Entrepreneurship"), /* @__PURE__ */ React.createElement("p", { className: "mt-2 mb-6 opacity-70" }, "Additional capabilities I enjoy developing."), /* @__PURE__ */ React.createElement("div", { className: "grid md:grid-cols-3 gap-4" }, me.skills.slice(5, 8).map((k) => /* @__PURE__ */ React.createElement(Skill, { key: k[1], k, card }))), /* @__PURE__ */ React.createElement("h3", { className: "display text-3xl font-bold mt-16" }, "Game Analysis & Creative Thinking"), /* @__PURE__ */ React.createElement("p", { className: "mt-2 mb-6 opacity-70" }, "A player’s curiosity, put to use."), me.skills.slice(8).map((k) => /* @__PURE__ */ React.createElement(Skill, { key: k[1], k, card }))), /* @__PURE__ */ React.createElement("section", { id: "journey", className: sec }, head("How I work", "A simple loop I use to take an idea to a result."), /* @__PURE__ */ React.createElement("ol", { className: "grid sm:grid-cols-2 lg:grid-cols-4 gap-4" }, me.journey.map(([n, t], i) => /* @__PURE__ */ React.createElement("li", { key: n, className: "border-t-2 border-acc pt-5" }, /* @__PURE__ */ React.createElement("span", { className: "display text-soft font-bold", "aria-hidden": "true" }, "0", i + 1), /* @__PURE__ */ React.createElement("h3", { className: "text-xl font-bold mt-1" }, n), /* @__PURE__ */ React.createElement("p", { className: "mt-2 opacity-75" }, t)))))), /* @__PURE__ */ React.createElement("footer", { id: "contact", className: sec + " text-center" }, /* @__PURE__ */ React.createElement("div", { className: "rounded-3xl border border-acc/60 bg-panel px-6 py-12 shadow-[0_0_45px_rgb(var(--acc)/.3)]" }, /* @__PURE__ */ React.createElement("h2", { className: "display text-4xl md:text-5xl font-bold" }, "Let’s talk"), /* @__PURE__ */ React.createElement("p", { className: "my-4 text-lg opacity-80" }, "Have a project, a question or an unusual idea? I’d love to hear it."), /* @__PURE__ */ React.createElement("div", { className: "flex justify-center" }, /* @__PURE__ */ React.createElement(Socials, null)), me.email && /* @__PURE__ */ React.createElement("p", { className: "mt-6 break-all" }, /* @__PURE__ */ React.createElement("a", { className: "underline", href: "mailto:" + me.email }, me.email)), /* @__PURE__ */ React.createElement(ContactForm, null)), /* @__PURE__ */ React.createElement("p", { className: "mt-8 text-sm opacity-60" }, /* @__PURE__ */ React.createElement("a", { href: "#top", className: "underline" }, "Back to top ↑"), " · © ", (/* @__PURE__ */ new Date()).getFullYear(), " ", me.name)));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(/* @__PURE__ */ React.createElement(App, null));
+</script>
+</body>
+</html>
